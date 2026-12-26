@@ -82,7 +82,7 @@ cd _outils/tarkov-db
 npm install
 npm run build:app        # src/app → _app/app.js (esbuild)
 node test.mjs; node test-route.mjs
-cd ..; foreach ($t in "installer","serveur_app","sync_progression","import_histoire","exporter_depot") { py -3.13 -X utf8 "$t.py" --test }; py -3.13 -X utf8 zero_contact.py
+cd ..; foreach ($t in "installer","serveur_app","sync_progression","import_histoire") { py -3.13 -X utf8 "$t.py" --test }; py -3.13 -X utf8 zero_contact.py
 ```
 
 ```
