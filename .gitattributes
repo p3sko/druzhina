@@ -1,0 +1,2 @@
+# cmd.exe needs CRLF: stored as is, so the ZIP download has it too
+*.bat -text
