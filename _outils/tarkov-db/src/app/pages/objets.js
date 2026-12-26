@@ -2,7 +2,7 @@
 import { store } from "../store.js";
 import { lootOf } from "./cartes.js";
 import { score, questStatus, inMode, MODES } from "../../logic.js";
-import { img, ibg, link, names, itemChip, trader, statusBadge, filterBar, more, title, money, table, flea, fleaOpen, worth, trendTag, buyCell, wfr } from "../ui.js";
+import { img, ibg, link, names, itemChip, trader, statusBadge, filterBar, more, title, money, table, flea, fleaOpen, worth, trendTag, buyCell, wfr, unTag } from "../ui.js";
 
 const STEP = 300;
 
@@ -112,6 +112,7 @@ export function pageObjet(main, id) {
   h.createSpan({ text: it.n });
   if (it.en && it.en !== it.n) h.createSpan({ cls: "b-ru", text: it.en });
   info.createDiv({ cls: "b-muted", text: [it.c, it.sc].filter(Boolean).join(" › ") + (it.w ? ` · ${it.w}×${it.h} cases` : "") });
+  unTag(info, it.n, it.en);
   const v = verdict(id);
   info.createDiv({ cls: "b-verdict " + (v.keep ? "keep" : "sell"), text: v.text });
   const prices = info.createDiv({ cls: "b-meta" });

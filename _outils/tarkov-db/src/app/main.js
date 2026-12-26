@@ -10,6 +10,7 @@ import { pageQuetes, pageQuete, pageHistoire } from "./pages/quetes.js";
 import { pageObjets, pageObjet, pageCourses } from "./pages/objets.js";
 import { pageAccueil } from "./pages/accueil.js";
 import { pagePlanque, pageMunitions, pageArmurier, pageCrafts, pageTrocs, pageStats, pageKappa, pageStuffs, pageReglages, pageSaison, pageNouveautes } from "./pages/autres.js";
+import { pageAstuces } from "./pages/astuces.js";
 
 const NAV = [
   // key, French, Russian; the tab's icon is pictos/<key>.svg
@@ -25,16 +26,17 @@ const NAV = [
   ["armurier", "Armurier", "Оружейник"],
   ["nouveautes", "Nouveautés", "Новое"],
   ["saison", "Perso saisonnier", "Сезон"],
+  ["astuces", "Astuces PvP", "Советы"],
   ["crafts", "Crafts", "Ремесло"],
   ["trocs", "Trocs", "Бартер"],
   ["stats", "Raids", "Рейды"],
 ];
 // QCM 4/5: the least used pages go under "Plus" (a lighter menu)
-const MORE = new Set(["kappa", "stuffs", "munitions", "armurier", "nouveautes", "saison"]);
+const MORE = new Set(["kappa", "stuffs", "munitions", "armurier", "nouveautes", "saison", "astuces"]);
 const PAGES = {
   sortie: pageSortie, carte: pageCarte, cartes: pageCartes, quetes: pageQuetes, quete: pageQuete, objets: pageObjets,
   objet: pageObjet, planque: pagePlanque, munitions: pageMunitions, armurier: pageArmurier, crafts: pageCrafts,
-  trocs: pageTrocs, stats: pageStats, kappa: pageKappa, stuffs: pageStuffs, courses: pageCourses, histoire: pageHistoire, accueil: pageAccueil, reglages: pageReglages, nouveautes: pageNouveautes, saison: pageSaison, preparation: pagePreparation,
+  astuces: pageAstuces, trocs: pageTrocs, stats: pageStats, kappa: pageKappa, stuffs: pageStuffs, courses: pageCourses, histoire: pageHistoire, accueil: pageAccueil, reglages: pageReglages, nouveautes: pageNouveautes, saison: pageSaison, preparation: pagePreparation,
 };
 
 let current = { cleanup: null, key: "" };
@@ -55,7 +57,7 @@ function shell() {
     a.createSpan({ cls: "b-nav-fr", text: fr });
     a.createSpan({ cls: "b-nav-ru", text: ru });
   }
-  const more = nav.createDiv({ cls: "b-nav-i b-more", attr: { "data-k": "plus", title: "Plus : Kappa, Stuffs, Munitions, Armurier, Nouveautés, Perso saisonnier" } });
+  const more = nav.createDiv({ cls: "b-nav-i b-more", attr: { "data-k": "plus", title: "Plus : Kappa, Stuffs, Munitions, Armurier, Nouveautés, Perso saisonnier, Astuces PvP" } });
   more.createSpan({ cls: "b-nav-ico", attr: { style: `--ico:url("pictos/plus.svg")` } });
   more.createSpan({ cls: "b-nav-fr b-more-t", text: "Plus ▾" });
   const menu = more.createDiv({ cls: "b-more-menu" });
@@ -256,7 +258,7 @@ function route() {
   // the preparation window has no menus: an item or quest opened from it needs a way back
   if (SOLO && name !== "preparation") main.createEl("a", { cls: "b-btn b-solo-back", text: "← Préparation", attr: { href: "#/preparation" } });
   document.querySelectorAll(".b-nav-i").forEach((a) => a.classList.toggle("on", a.dataset.k === name || (name === "quete" && a.dataset.k === "quetes") || (name === "objet" && a.dataset.k === "objets") || (name === "carte" && a.dataset.k === "cartes") || (a.dataset.k === "plus" && MORE.has(name))));
-  document.querySelectorAll(".b-modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === store.settings.mode));
+  theme();
   const state = (states[name] = states[name] || {});
   current = { key: location.hash, cleanup: null, refresh: null };
   try {
@@ -270,6 +272,13 @@ function route() {
   lastKey = current.key;
 }
 let lastKey = "";
+
+// the mode's look (colours in app.css); true when the maps must be drawn again: their plan is grey in PvP
+function theme() {
+  const root = document.documentElement, was = root.dataset.mode, m = (root.dataset.mode = store.settings.mode);
+  document.querySelectorAll(".b-modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === m));
+  return !!was && (was === "pvp") !== (m === "pvp");
+}
 
 // the preparation window (?prep): the app without its header and menus, on the preparation page only
 const PREP_ID = new URLSearchParams(location.search).get("prep"), SOLO = PREP_ID !== null;
@@ -291,7 +300,7 @@ async function start() {
   // a change of data (quest finished, settings) repaints the page, except the 3D map which updates itself
   store.on((what) => {
     if (what === "toast") return toasts();
-    document.querySelectorAll(".b-modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === store.settings.mode));
+    const swap = theme();
     raidBanner(); // the level follows the mode at once
     if (what === "raid") {
       // the preparation window has done its job once the raid starts
@@ -300,7 +309,7 @@ async function start() {
       if (location.hash.startsWith("#/sortie")) route();
       return;
     }
-    if (current.refresh) current.refresh(); else route();
+    if (current.refresh && !swap) current.refresh(); else route();
   });
   setInterval(() => { if (!document.hidden) raidBanner(); }, 1000); // the clock only ticks when it can be seen
 

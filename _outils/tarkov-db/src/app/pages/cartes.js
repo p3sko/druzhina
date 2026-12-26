@@ -5,8 +5,8 @@ import { KINDS, DEFAULT_KINDS, floorLabel, floorImage, planCss } from "../../pla
 let map3d = null;
 const load3d = () => (map3d = map3d || import(location.pathname.replace(/[^/]*$/, "") + "map3d.js").then((m) => m.Map3D));
 import { Map2D } from "../map2d.js";
-import { bossChances, itemsToFind, scavOk, inMode, questStatus, norm, exitParts } from "../../logic.js";
-import { img, ibg, wfr, link, names, itemChip, trader, statusBadge, statusSelect, statusButton, objTick, title, money, res, flea, seasonNote } from "../ui.js";
+import { bossChances, itemsToFind, scavOk, inMode, questStatus, norm, exitParts, pvpHelp, un, UN_PIN } from "../../logic.js";
+import { img, ibg, wfr, link, names, itemChip, trader, statusBadge, statusSelect, statusButton, objTick, title, money, res, flea, seasonNote, unTag } from "../ui.js";
 import { photo } from "../ui.js";
 import { stuffCard, stuffRange } from "./autres.js";
 
@@ -29,6 +29,14 @@ export function pageCarte(main, arg, state) {
   // "?lieu=x,y" (quick search: a place, a boss, a key spot): the map opens centred there
   if (q && q.startsWith("lieu=")) { const [x, y] = q.slice(5).split(",").map(Number); state.centre = { x, y }; }
   return mapPage(main, store.db.maps[key] ? key : "customs", state, false, q && q.startsWith("quete=") ? q.slice(6) : null);
+}
+
+// the quests whose points the map shows: mine; against players, with none taken yet, those I can take, so it is never empty
+function helpQuests(key, here) {
+  const db = store.db, mode = store.settings.mode;
+  if (here.length || mode === "pve") return here;
+  const st = store.st();
+  return Object.keys(db.quests).filter((id) => db.quests[id].maps.includes(key) && inMode(db.quests[id], mode) && questStatus(db, st, id, mode) === "disponible");
 }
 
 function mapPage(main, key, state, raid, focusQuest) {
@@ -62,7 +70,7 @@ function mapPage(main, key, state, raid, focusQuest) {
   };
 
   let here = active.filter((id) => db.quests[id].maps.includes(key));
-  let hereNames = new Set(here.map((id) => db.quests[id].n));
+  let hereNames = new Set(helpQuests(key, here).map((id) => db.quests[id].n));
   const byName = questByName();
   state.mapKey = key;
   state.onlyMine = state.onlyMine ?? true;
@@ -101,7 +109,7 @@ function mapPage(main, key, state, raid, focusQuest) {
     const side = raidOn(key) ? store.raid.side : null;
     const kinds = side === "Scav" ? DEFAULT_KINDS.filter((k) => k !== "ex_pmc").concat(["ex_scav"]) : DEFAULT_KINDS;
     const o = {
-      res, key, kinds, fond: store.settings.fond,
+      res, key, kinds, fond: store.settings.fond, bw: store.settings.mode === "pvp",
       filter, exag: store.settings.exag,
       focus: focusQuest ? db.quests[focusQuest]?.n : null,
       onPick: (m) => showPanel(m),
@@ -151,7 +159,7 @@ function mapPage(main, key, state, raid, focusQuest) {
     refresh: () => {
       // a quest taken or finished, or the other mode: the page's quest lists follow, the camera stays
       here = store.activeQuests().filter((id) => db.quests[id].maps.includes(key));
-      hereNames = new Set(here.map((id) => db.quests[id].n));
+      hereNames = new Set(helpQuests(key, here).map((id) => db.quests[id].n));
       showPanel(null);
       viewer && viewer.refilter();
       if (viewer && data && state.route) { drawRoute(viewer, data, key, state); tools.querySelector(".b-route-btn")?.classList.add("on"); }
@@ -290,7 +298,9 @@ export async function raidBrief() {
   const fir = Object.entries(need).filter(([, e]) => e.fir).sort((a, b) => b[1].need - a[1].need); // all of them: the preparation window sorts them by map
   let bosses = [];
   try {
-    bosses = bossChances(await store.markers(key));
+    const data = await store.markers(key);
+    bosses = bossChances(data);
+    plan.ex = freshExit(data, plan.ex);
   } catch (e) { /* markers unreadable: no boss list */ }
   const story = [];
   for (const ch of (store.story || {}).chapitres || []) {
@@ -323,6 +333,8 @@ function gpsOf(key) {
   const id = `${store.settings.mode}|${key}|${raidOn(key) ? store.raid.start : "plan"}`;
   return (gps[id] = gps[id] || { reached: new Set(), me: null });
 }
+// a saved way out keeps the text it had that day: the map's own marker knows today's condition
+const freshExit = (data, ex) => (ex && data.markers.find((m) => m.k === ex.k && m.x === ex.x && m.y === ex.y)) || ex;
 const exFree = (m) => m.k === "transit" || exitParts(m.t).free;
 const exName = (m) => exitParts(m.t).name;
 // what an exit (or a transit) asks you to bring: items to hand over or fire, or a note (money, a scav to coop with)
@@ -337,6 +349,7 @@ export function exitNeeds(ex) {
     const fl = Object.keys(db.items).find((k) => /green/i.test(db.items[k].en || "") && /flare/i.test(db.items[k].en || ""));
     if (fl) items.push([fl, 1]); else notes.push(`Sortie ${exName(ex)} : fusée de détresse verte`);
   } else if (/coop/.test(c)) notes.push(`Sortie ${exName(ex)} : à faire avec un scav (coop)`);
+  else if (c) notes.push(`Sortie ${exName(ex)} : ${c}`);
   if (ex.k === "transit" && /labo/i.test(ex.t)) items.push(["5c94bbff86f7747ee735c08f", 1]); // Labs access keycard
   return { items, notes };
 }
@@ -414,7 +427,7 @@ function planPath(data, key, state) {
   const bosses = data.markers.filter((m) => m.k === "boss"), aspect = state.aspect || 1;
   const nearBoss = (m) => data.frac_per_m && bosses.some((b) => Math.hypot(b.x - m.x, (b.y - m.y) * aspect) / data.frac_per_m < 60);
   const cost = (m) => d2(m, cur) * (nearBoss(m) ? 9 : 1); // 3× the distance: a quiet exit a bit further wins
-  const ex = plan.ex || (free.length ? free : pool).sort((a, b) => cost(a) - cost(b))[0];
+  const ex = freshExit(data, plan.ex) || (free.length ? free : pool).sort((a, b) => cost(a) - cost(b))[0];
   if (ex && ex !== path[path.length - 1]) path.push(ex);
   return path;
 }
@@ -533,6 +546,7 @@ function planActions(key, state, data, getViewer) {
   };
 }
 
+const exitName = (t) => t.replace(/ \(.*$/, "").replace(" ✓ toujours ouverte", "");
 function drawPanel(panel, key, raid, here, selected, byName, data, getViewer, state) {
   const db = store.db, map = db.maps[key];
   panel.empty();
@@ -571,6 +585,26 @@ function drawPanel(panel, key, raid, here, selected, byName, data, getViewer, st
     d.ontoggle = () => localStorage.setItem(id, d.open ? "1" : "0");
     return d;
   };
+  // against players (PvP and season): how exposed each quest's points are, always open
+  if (store.settings.mode !== "pve" && data) {
+    const s = sec("Aide PvP", "Против ЧВК", true), ids = helpQuests(key, here), rows = pvpHelp(data, ids.map((id) => db.quests[id].n));
+    s.createDiv({ cls: "b-muted", text: !rows.length ? "Aucun point de quête à montrer sur cette carte."
+      : `${here.length ? "Tes quêtes en cours" : "Aucune quête en cours ici : voici celles à prendre"}. Du point le plus exposé au plus calme, selon la distance aux apparitions PMC (à vol d'oiseau).` });
+    if (rows.length) seasonNote(s, "les sorties changent (UNTAR, solo, tardives) : vérifie-les en raid.");
+    for (const r of rows) {
+      const b = s.createEl("button", { cls: "b-pvp-r " + r.risk, attr: { title: "Voir ses points sur la carte" } });
+      b.createSpan({ cls: "b-qname", text: r.q });
+      b.createSpan({ cls: "b-muted", text: [`${r.n} point${r.n > 1 ? "s" : ""}`, r.spawn != null && `apparition à ${r.spawn} m`, r.exit && `sortie à ${r.exit.m} m : ${exitName(r.exit.t)}`].filter(Boolean).join(" · ") });
+      b.onclick = () => {
+        const v = getViewer();
+        if (!v) return;
+        state.focusQuest = r.q;
+        v.refilter();
+        v.focusOn((m) => m.k === "quest" && m.q === r.q);
+        if (window.innerWidth <= 1400) document.querySelector(".b-stage")?.scrollIntoView({ behavior: "auto", block: "start" });
+      };
+    }
+  }
   // the raid plan: ordered stops of the route (the map draws it along roads)
   {
     const s = sec("Itinéraire du raid", "Маршрут", true);
@@ -875,11 +909,12 @@ function drawPanel(panel, key, raid, here, selected, byName, data, getViewer, st
     const list = data.markers.filter((m) => m.k.startsWith("ex_") || m.k === "transit");
     if (list.length) {
       const e = sec("Extractions", "Выходы");
-      seasonNote(e, "accès aux extractions limité. Les conditions ci-dessous sont celles du PvP : vérifie tes sorties en raid (double O).");
+      seasonNote(e, "certaines extractions sont tenues par l'UNTAR (fermées à ses ennemis), tardives, en solo, ou liées à une compétence ou à l'équipement ; véhicules en euros. Les conditions ci-dessous sont celles du PvP : vérifie tes sorties en raid (double O).");
       for (const m of list) {
         const row = e.createDiv({ cls: "b-ex b-ex-" + m.k });
         row.createSpan({ cls: "b-dot", attr: { style: `background:${KINDS[m.k].color}` } });
         row.createSpan({ text: m.t });
+        unTag(row, m.t);
         const w = exw && exw.extracts && exw.extracts.find((x) => norm(x.n) === norm(m.en) || (m.en && norm(x.n).includes(norm(m.en)) ) || (m.en && norm(m.en).includes(norm(x.n))));
         if (w && w.txt) row.createDiv({ cls: "b-muted b-ex-txt", text: wfr(w.txt) });
         if (w && w.photos && w.photos[0]) photo(row, w.photos[0]);
@@ -1051,7 +1086,7 @@ function questMini(parent, id, key) {
 
 // the wiki's photos of an objective, large over the map: ← → to browse, Échap or a click outside to close
 // a new pin: its icon (QCM 2 n°38) and its name, in a small form on the map instead of the browser's prompt
-const PIN_ICONS = [["📍", "Repère"], ["⚠", "Danger"], ["💰", "Butin"], ["🏠", "Planque"], ["🎯", "Spot"], ["🔑", "Clé"], ["⛺", "Campeur"]];
+const PIN_ICONS = [["📍", "Repère"], ["⚠", "Danger"], ["💰", "Butin"], ["🏠", "Planque"], ["🎯", "Spot"], ["🔑", "Clé"], ["⛺", "Campeur"], [UN_PIN, "UNTAR"]];
 function pinForm(stage, done) {
   stage.querySelector(".b-pinform")?.remove();
   const f = stage.createDiv({ cls: "b-pinform", attr: { role: "dialog", "aria-label": "Nouvelle épingle" } });
@@ -1208,7 +1243,7 @@ export function pageCartes(main) {
     pic._draw = async () => {
       const d = await get(m.markers);
       const svg = await okOrThrow(await fetch(res(d.image))).text();
-      const c = await floorImage(svg, d.floors || [{ svg: null }], 0, 640, planCss(k));
+      const c = await floorImage(svg, d.floors || [{ svg: null }], 0, 640, planCss(k, store.settings.mode === "pvp"));
       c.className = "b-mapcanvas";
       pic.appendChild(c);
     };

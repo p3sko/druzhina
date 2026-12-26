@@ -4,10 +4,16 @@
   --bg: #060707; --panel: #0d0f10; --panel2: #131618; --panel3: #1b1f22; --hover: #181c1f;
   --line: #1f2428; --line2: #2e353b; --line3: #47505a;
   --text: #e8ebed; --muted: #aab2b9; --faint: #8b949c;
-  --sand: #9aab5c; --sand2: #c3d285; --red: #b0392b; --ok: #7da35f; --warn: #c98b33; --blue: #5b8db8;
+  --sand: #9aab5c; --sand2: #c3d285; --red: #b0392b; --ok: #7da35f; --warn: #c98b33; --un: #5b92e5; --un2: #a9c8f5; /* UN blue: kept for UNTAR only */
   --head: "Oswald", "PT Sans Narrow", sans-serif; --font: "PT Sans Narrow", "Segoe UI", sans-serif;
   --mono: "Share Tech Mono", "Consolas", monospace; --olive: #6b7a45;
+  --braid: url("pictos/entrelacs.svg"); --frieze: url("pictos/frise.svg");
 }
+/* one look per mode, only by swapping these colours: PvP black and white, season in UNTAR blue */
+:root[data-mode="pvp"] { --bg: #050505; --panel: #0b0c0c; --panel2: #121313; --panel3: #1b1c1d; --hover: #191a1b; --line: #212324; --line2: #323536; --line3: #565a5d;
+  --sand: #d9dcde; --sand2: #ffffff; --olive: #7b8185; --braid: url("pictos/entrelacs-nb.svg"); --frieze: url("pictos/frise-nb.svg"); }
+:root[data-mode="saison"], .un { --sand: var(--un); --sand2: var(--un2); --olive: #3d66a6; }
+:root[data-mode="saison"] { --braid: url("pictos/entrelacs-un.svg"); --frieze: url("pictos/frise-un.svg"); }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 15px/1.45 var(--font); }
 body { display: flex; flex-direction: column; }
@@ -360,6 +366,8 @@ h2 .b-ru, h3 .b-ru, .b-nav-ru { display: none; }
 .b-main { position: relative; z-index: 1; } /* above the watermark */
 body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.045;
   background: url("icone-512.png") no-repeat right 4% bottom 4% / min(46vh, 440px); }
+:root[data-mode="pvp"] body::before { opacity: 1; background: url("pictos/bogatyr.svg") no-repeat right 2% bottom 0 / auto min(88vh, 900px); }
+:root[data-mode="pvp"] :is(.b-badge, .m2-sheet, .m2-north), :root[data-mode="pvp"] h1.b-title::before { filter: grayscale(1); }
 /* nav: small game item instead of the Cyrillic line */
 .b-nav-i { flex-direction: row; gap: 6px; }
 .b-nav-img { width: 26px; height: 26px; background: none !important; border: none !important; opacity: 0.8; }
@@ -522,7 +530,7 @@ details.b-fold[open] > summary h3::before { content: "▾ "; }
 /* QCM 36: a stronger Bogatyr look — a Slavic lozenge band under the header, ornate page titles, marked card corners */
 .b-head { position: relative; }
 .b-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: url("pictos/frise.svg") repeat-x; opacity: .7; pointer-events: none; z-index: 2; }
-h1.b-title { border-bottom: none; padding-bottom: 14px; background: url("pictos/frise.svg") repeat-x left bottom / 18px 6px; }
+h1.b-title { border-bottom: none; padding-bottom: 14px; background: var(--frieze) repeat-x left bottom / 18px 6px; }
 h1.b-title::before { content: "✠ "; color: var(--sand); font-size: .8em; }
 .b-dash-c, .b-chapter, .b-build { position: relative; }
 .b-dash-c::before, .b-dash-c::after, .b-chapter::before, .b-chapter::after { content: ""; position: absolute; width: 10px; height: 10px; border: 2px solid var(--sand); pointer-events: none; }
@@ -586,10 +594,10 @@ a.b-kpi:hover { border-color: var(--sand); }
 .m2-sheet span { display: block; color: var(--muted); font-size: 10px; }
 .b-stage:fullscreen .m2-sheet, .b-stage .m2-sheet { }
 /* interlaced band (Rus'/Norse knotwork) under the header and on card tops, instead of plain lines */
-.b-head::after { background: url("pictos/entrelacs.svg") repeat-x center / 28px 10px !important; height: 10px !important; bottom: -10px !important; opacity: .85 !important; }
+.b-head::after { background: var(--braid) repeat-x center / 28px 10px !important; height: 10px !important; bottom: -10px !important; opacity: .85 !important; }
 .b-dash-c, .b-chapter { border-top: none !important; }
 .b-dash-c::marker { content: none; }
-.b-dash-c > .b-dash-h { padding-top: 10px; background: url("pictos/entrelacs.svg") repeat-x left top / 28px 10px; }
+.b-dash-c > .b-dash-h { padding-top: 10px; background: var(--braid) repeat-x left top / 28px 10px; }
 /* the crest on every page title, instead of the cross */
 h1.b-title::before { content: "" !important; display: inline-block; width: 26px; height: 26px; margin-right: 10px; vertical-align: -5px;
   background: url("icone-192.png") center / contain no-repeat; }
@@ -597,7 +605,7 @@ h1.b-title::before { content: "" !important; display: inline-block; width: 26px;
 .m2-exbadge { position: absolute; left: 0; top: 0; z-index: 3; min-width: 15px; height: 15px; padding: 0 2px; border-radius: 3px; pointer-events: none;
   background: #111; border: 1px solid #d6a04a; color: #f0c674; font: 700 10px/13px var(--mono, monospace); text-align: center; }
 .m2-floorarrow { position: absolute; left: 0; top: 0; z-index: 3; width: 14px; height: 14px; border-radius: 50%; pointer-events: none;
-  background: #111; border: 1px solid #9aab5c; color: #c3d285; font: 700 11px/12px var(--mono, monospace); text-align: center; }
+  background: #111; border: 1px solid var(--sand); color: var(--sand2); font: 700 11px/12px var(--mono, monospace); text-align: center; }
 .m2-mk.m2-off { opacity: .38; filter: grayscale(.6); }
 /* an objective's photo, large over the map */
 .b-lightbox { position: absolute; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center; background: rgba(6,7,7,.78); }
@@ -631,3 +639,25 @@ body.b-solo .b-main { padding: 14px 18px 30px; }
 .b-solo-back { display: inline-block; margin: 0 0 10px; text-decoration: none; }
 .b-prep-src { margin-left: auto; color: var(--faint); font-size: 12px; text-align: right; } .b-prep-src.later { color: #c9a45c; }
 .b-prep-away { opacity: .6; }
+
+/* ---- UNTAR: UN blue, a blue helmet, the white and blue tape of their sealed zones (.un turns the accents blue) ---- */
+.b-tag.un { color: var(--un2); border-color: var(--un); background: #101b2d; }
+.b-tag.un::before, .b-un-h.b-un-h::before { content: ""; display: inline-block; width: 1.1em; height: 1.1em; margin-right: 4px; vertical-align: -.15em;
+  background: var(--un); -webkit-mask: url("pictos/untar.svg") center / contain no-repeat; mask: url("pictos/untar.svg") center / contain no-repeat; }
+.b-un-h { color: var(--un2); padding-top: 12px; background: repeating-linear-gradient(-45deg, var(--un) 0 10px, #e8ebed 10px 20px) no-repeat left top / 100% 5px; }
+.b-chip.un, .b-news.un { border-color: var(--un); }
+.b-warn.un { border-left-color: var(--un); background: #0d1624; }
+li.un { color: var(--un2); }
+.m2-lab.un, .tk-3d-exlabel.un { color: var(--un2); background: #0d1b33; }
+/* PvP: the bogatyr shows through the home cards, PMC spawns stand out */
+:root[data-mode="pvp"] :is(.b-dash-c, .b-kpi, .b-table) { background-color: rgba(9, 10, 10, .82); }
+:root[data-mode="pvp"] .m2-mk.m2-spawn { opacity: .9; }
+/* PvP help: one line per quest, how exposed its points are */
+.b-pvp-r { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; width: 100%; text-align: left; margin: 0 0 4px; padding: 5px 9px; text-transform: none; letter-spacing: 0;
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--line3); font: 15px var(--font); }
+.b-pvp-r.hot { border-left-color: var(--red); } .b-pvp-r.mid { border-left-color: var(--warn); } .b-pvp-r.calm { border-left-color: var(--ok); }
+/* tips page: cards flowing in columns, each with its trust label */
+.b-tips { columns: 420px; column-gap: 12px; margin-top: 10px; }
+.b-tips > .b-dash-c { break-inside: avoid; margin: 0 0 12px; }
+.b-tips-l { margin: 0; padding: 0; list-style: none; } .b-tips-l li { padding: 6px 0; border-top: 1px solid var(--line); } .b-tips-l li:first-child { border-top: 0; }
+.b-tag.warn { color: #e0b070; border-color: #6b4f24; } .b-tips-s { margin-left: 6px; color: var(--faint); font-size: .8em; }

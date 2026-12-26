@@ -1,7 +1,7 @@
 // Builds src/icons.js from Tabler outline icons (MIT, github.com/tabler/tabler-icons): path data only, drawn on canvas.
 import { readFileSync, writeFileSync } from "node:fs";
 const names = ["door-exit", "skull", "key", "crosshair", "exclamation-mark", "arrows-exchange", "alert-triangle", "diamond",
-  "map-pin", "user-circle", "flag", "current-location", "building-warehouse"];
+  "map-pin", "user-circle", "flag", "current-location", "building-warehouse", "shield"];
 const out = {};
 for (const n of names) {
   const svg = readFileSync(`node_modules/@tabler/icons/icons/outline/${n}.svg`, "utf8");

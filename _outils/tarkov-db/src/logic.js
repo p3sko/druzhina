@@ -23,6 +23,48 @@ export function mergeStatus(logs, manual) {
   return out;
 }
 
+// UNTAR's own look: the class to add when a text names them, and the pin that marks their posts
+export const UN_PIN = "🔵";
+export const un = (...t) => (/\b(UNTAR|ONU|UN)\b/.test(t.join(" ")) ? " un" : "");
+
+// PvP help: for each quest, its points on the map, how close PMC spawns are to the most exposed one, and its nearest way out (metres)
+export function pvpHelp(data, names) {
+  if (!data || !data.frac_per_m) return [];
+  const of = (...k) => data.markers.filter((m) => k.includes(m.k)), ratio = data.h / data.w;
+  const near = (m, list) => list.reduce((best, x) => {
+    const d = Math.round(Math.hypot(x.x - m.x, (x.y - m.y) * ratio) / data.frac_per_m);
+    return !best || d < best.m ? { m: d, t: x.t } : best;
+  }, null);
+  const spawns = of("spawn"), exits = of("ex_pmc", "ex_shared"), out = [];
+  for (const q of names) {
+    const pts = of("quest").filter((m) => m.q === q).map((m) => ({ m, s: near(m, spawns) }));
+    if (!pts.length) continue;
+    const worst = pts.reduce((a, b) => (b.s && b.s.m < a.s.m ? b : a)), d = worst.s ? worst.s.m : null;
+    out.push({ q, n: pts.length, spawn: d, exit: near(worst.m, exits), risk: d == null ? "" : d < 60 ? "hot" : d < 150 ? "mid" : "calm" });
+  }
+  return out.sort((a, b) => (a.spawn ?? 1e9) - (b.spawn ?? 1e9));
+}
+
+// lowest price among the flea market (as the mode sees it) and the traders; 0 when neither sells it
+const cheapest = (it, flea) => Math.min(flea(it) || Infinity, (it.buy && it.buy[1]) || Infinity);
+const priced = (it, flea) => { const p = cheapest(it, flea); return p === Infinity ? 0 : p; };
+// cases one can get, by what each slot they free costs; those only bartered for come last
+export function spaceGain(db, flea) {
+  const bartered = new Set(db.barters.flatMap((b) => b.out.map(([id]) => id)));
+  return Object.entries(db.items).filter(([, it]) => it.cap).map(([id, it]) => ({ id, took: it.w * it.h, cap: it.cap, gain: it.cap - it.w * it.h, price: priced(it, flea) }))
+    .filter((r) => r.gain > 1 && (r.price || bartered.has(r.id))).sort((a, b) => (a.price ? a.price / a.gain : Infinity) - (b.price ? b.price / b.gain : Infinity) || b.gain - a.gain);
+}
+// headsets by hearing distance; a colour variant is the same headset: the cheapest one stands for it
+export function headsets(db, flea) {
+  const by = {};
+  for (const [id, it] of Object.entries(db.items)) {
+    if (!it.ear) continue;
+    const r = { id, dist: it.ear[0], noise: it.ear[1], price: priced(it, flea) }, k = (it.en || it.n).replace(/ \(.*$/, "");
+    if (!by[k] || (r.price && (!by[k].price || r.price < by[k].price))) by[k] = r;
+  }
+  return Object.values(by).sort((a, b) => b.dist - a.dist || a.noise - b.noise);
+}
+
 // quests of a mode: the season uses the PvP quest line
 export const inMode = (q, mode) => !(mode === "saison" && q.ns) && (q.mode === "both" || q.mode === (mode === "pve" ? "pve" : "pvp")); // ns: not in the season
 
@@ -47,11 +89,11 @@ export function bossChances(d) {
 let playerLevel = Infinity;
 export function setLevel(n) { playerLevel = Number(n) > 0 ? Number(n) : Infinity; }
 
-// extract marker text -> its name, whether it is free, else what it asks. The condition is one of the importer's four
+// extract marker text -> its name, whether it is free, else what it asks. The condition starts with one of the importer's
 // wordings; a name can have its own parentheses: "Bunker (ZB-1012) (donner 1× …)", "Camp scav (Co-op) (coop PMC + Scav)"
 export function exitParts(t = "") {
   if (t.includes("✓")) return { name: t.split(/\s+✓/)[0].trim(), free: true, cond: "" };
-  const m = /^(.*?) \(((?:donner|coop|payant|activer :|fusée de détresse) .*)\)$/.exec(t);
+  const m = /^(.*?) \(((?:donner|coop|payant|activer :|fusée de détresse|ouverte|piolet|sans|train :|clé|à vérifier :) .*)\)$/.exec(t);
   // the tag that only repeats the condition goes
   return { name: (m ? m[1] : t).replace(/ \((?:co-op|fusée détresse)\)$/i, "").trim(), free: false, cond: m ? m[2] : "" };
 }

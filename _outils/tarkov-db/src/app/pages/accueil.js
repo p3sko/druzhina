@@ -1,7 +1,7 @@
 // Home dashboard (QCM 33/34): a strip of key figures, then what to do next, most urgent first:
 // quests to hand in, quests closest to done, the map worth a raid, the last raid, the story, the hideout, shopping.
 import { store } from "../store.js";
-import { questStatus, inMode, MODES } from "../../logic.js";
+import { questStatus, inMode, MODES, un } from "../../logic.js";
 import { title, link, money, wfr, statusButton } from "../ui.js";
 import { progressBar, prepareRaid } from "./cartes.js";
 import { nextBuilds } from "./autres.js";
@@ -23,9 +23,9 @@ export function pageAccueil(main) {
   title(main, `Tableau de bord — ${MODES[mode]}`, "Главная", "h1");
   const fresh = (store.news || [])[0];
   const patch = (db.patchs || [])[0];
-  if (patch && Date.now() - Date.parse(patch.date) < 14 * 864e5) link(main, "/nouveautes", `Patch ${patch.v} — ${patch.titre} : ce qui change →`, "b-news");
+  if (patch && Date.now() - Date.parse(patch.date) < 14 * 864e5) link(main, "/nouveautes", `Patch ${patch.v} — ${patch.titre} : ce qui change →`, "b-news" + un(patch.titre));
   else if (fresh && (fresh.quests || []).length) link(main, "/nouveautes", `Nouveau : ${fresh.quests.length} quête(s) et ${fresh.n_items} objet(s) (${fresh.date}) →`, "b-news");
-  if (mode === "saison") link(main, "/saison", "Perso saisonnier : choisir les modificateurs →", "b-news");
+  if (mode === "saison") link(main, "/saison", "Perso saisonnier : choisir les modificateurs →", "b-news un");
   const active = store.activeQuests();
   const shares = Object.fromEntries(active.map((id) => [id, doneShare(id)]));
   const ready = active.filter((id) => shares[id] >= 1);
@@ -70,6 +70,21 @@ export function pageAccueil(main) {
 
   const grid = main.createDiv({ cls: "b-dash" });
   const card = (t, cls = "") => { const c = grid.createDiv({ cls: "b-dash-c " + cls }); c.createEl("h2", { cls: "b-dash-h", text: t }); return c; };
+
+  // ---- against players: the maps where my quests are (or, none taken yet, those I can take), straight to their points
+  if (mode !== "pve") {
+    const mine = active.length > 0, n = {};
+    for (const id of mine ? active : all.filter(([id]) => S[id] === "disponible").map(([id]) => id))
+      for (const k of db.quests[id].maps) if (!SKIP_MAPS.has(k)) n[k] = (n[k] || 0) + 1;
+    const top = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    if (top.length) {
+      const c = card("Aide PvP : où aller");
+      c.createDiv({ cls: "b-muted", text: `${mine ? "Quêtes en cours" : "Quêtes à prendre"} par carte. La carte montre leurs points, les apparitions PMC et la sortie la plus proche.` });
+      const r = c.createDiv({ cls: "b-meta" });
+      for (const [k, x] of top) link(r, "/carte/" + k, `${mapName(k)} (${x})`, "b-btn");
+      link(c.createDiv(), "/astuces", "Astuces PvP : réglages, son, combat, stockage →");
+    }
+  }
 
   // ---- quests to hand in: every main objective done, only the trader visit left
   if (ready.length) {

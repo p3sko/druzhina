@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<!-- the PvP theme's backdrop, drawn for the project (MIT); greys baked in: no opacity nor filter to pay for -->
+<g stroke-linejoin="round" stroke-linecap="round" stroke="#3b4044" stroke-width="3">
+<path d="M20 700 C30 560 110 500 205 470 L395 470 C490 500 570 560 580 700 Z" fill="#101213"/>
+<path d="M60 700 C70 590 130 535 190 520 L240 700 Z M540 700 C530 590 470 535 410 520 L360 700 Z" fill="#17191b"/>
+<path d="M88 640 L214 588 M76 676 L228 636 M512 640 L386 588 M524 676 L372 636" fill="none"/>
+<path d="M190 300 C170 390 165 450 180 520 C250 570 350 570 420 520 C435 450 430 390 410 300 Z" fill="#141617"/>
+<path d="M176 400 q14 14 28 0 M172 432 q14 14 28 0 M200 416 q12 14 26 2 M174 466 q14 14 28 0 M202 450 q12 14 26 2 M424 400 q-14 14 -28 0 M428 432 q-14 14 -28 0 M400 416 q-12 14 -26 2 M426 466 q-14 14 -28 0 M398 450 q-12 14 -26 2 M206 486 q14 14 28 0 M394 486 q-14 14 -28 0" fill="none" stroke-width="2"/>
+<path d="M222 290 H378 V372 C360 400 240 400 222 372 Z" fill="#24282a"/>
+<path d="M238 326 L284 338 M362 326 L316 338" fill="none" stroke="#8b9297" stroke-width="7"/>
+<path d="M246 346 h28 M326 346 h28" stroke="#070808" stroke-width="7"/>
+<path d="M216 372 C210 470 250 560 300 640 C350 560 390 470 384 372 C360 392 330 384 300 384 C270 384 240 392 216 372 Z" fill="#2c3033"/>
+<path d="M300 420 V610 M262 416 C264 480 276 530 290 580 M338 416 C336 480 324 530 310 580 M236 410 C240 450 250 486 262 516 M364 410 C360 450 350 486 338 516" fill="none" stroke="#111314" stroke-width="4"/>
+<path d="M232 398 C256 372 286 380 300 394 C314 380 344 372 368 398 C346 420 318 418 300 408 C282 418 254 420 232 398 Z" fill="#50565a"/>
+<path d="M286 560 H314 M289 576 H311" stroke="#9aa1a6" stroke-width="6"/>
+<path d="M300 62 C308 128 396 168 404 296 H196 C204 168 292 128 300 62 Z" fill="#1e2123" stroke="#6b7277" stroke-width="4"/>
+<path d="M300 110 V272 M258 172 C240 204 232 238 230 272 M342 172 C360 204 368 238 370 272" fill="none"/>
+<path d="M190 272 H410 V306 H190 Z" fill="#34393c" stroke="#6b7277"/>
+<path d="M206 289 l12 -9 12 9 -12 9 Z M242 289 l12 -9 12 9 -12 9 Z M334 289 l12 -9 12 9 -12 9 Z M370 289 l12 -9 12 9 -12 9 Z" fill="#8b9297" stroke="none"/>
+<path d="M288 262 H312 L308 372 L300 384 L292 372 Z" fill="#40464a" stroke="#8b9297"/>
+<path d="M300 66 V20 M300 22 L336 32 L300 44" fill="#8b9297" stroke="#8b9297"/>
+<path d="M505 700 V150" stroke="#2c3033" stroke-width="12"/><path d="M505 40 C530 90 526 130 511 160 H499 C484 130 480 90 505 40 Z" fill="#50565a" stroke="#9aa1a6"/><path d="M505 60 V150" stroke="#1e2123"/>
+</g></svg>

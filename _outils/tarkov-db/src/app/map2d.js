@@ -3,7 +3,7 @@
 // ground floor only), then the app's markers, extract and place names. Pan with the mouse, zoom with the wheel.
 import { KINDS, DEFAULT_KINDS, floorImage, planCss } from "../plan.js";
 const CLUSTER = new Set(["quest", "spawn", "loot", "key", "boss", "hazard"]); // kinds grouped when piled up
-import { floorOf } from "../logic.js";
+import { floorOf, un, UN_PIN } from "../logic.js";
 import { ICONS } from "../icons.js";
 import { buildGrid, route } from "../route.js";
 
@@ -112,7 +112,7 @@ export class Map2D {
   async drawPlan(i) {
     if (!this.planCache[i]) {
       try {
-        this.planCache[i] = await floorImage(this.svgText, this.floors, i, FRAME, planCss(this.opts.key));
+        this.planCache[i] = await floorImage(this.svgText, this.floors, i, FRAME, planCss(this.opts.key, this.opts.bw));
       } catch (e) {
         if (i === 0) throw e;
         this.planCache[i] = this.planCache[0];
@@ -227,7 +227,7 @@ export class Map2D {
       const fl = m.h == null ? -1 : floorOf(this.floors, m.h);
       const el = document.createElement("img");
       el.className = "m2-mk m2-" + m.k;
-      el.src = iconUrl(m.k);
+      el.src = iconUrl(m.ic === UN_PIN ? "untar" : m.k);
       el.onmouseenter = (e) => { this.tip.textContent = `${m.t}  ·  ${this.square(m.x * this.iw, m.y * this.ih)}`; this.tip.style.display = "block"; this.moveTip(e); };
       el.onmousemove = (e) => this.moveTip(e);
       el.onmouseleave = () => { this.tip.style.display = "none"; };
@@ -243,7 +243,7 @@ export class Map2D {
       el.style.width = el.style.height = size + "px";
       this.els.push({ el, m, fl, u: m.x * this.iw, v: m.y * this.ih, half: size / 2 });
       // what a way out asks, at a glance (QCM 2 n°23): ₽ paid, 🔑 key, ⚡ switch, 👥 co-op, ✦ flare, 🎒 no backpack…
-      const g = m.k.startsWith("ex_") || m.k === "transit" ? exitGlyph(m.t) : m.k === "pin" && m.ic && m.ic !== "📍" ? m.ic : "";
+      const g = m.k.startsWith("ex_") || m.k === "transit" ? exitGlyph(m.t) : m.k === "pin" && m.ic && m.ic !== "📍" && m.ic !== UN_PIN ? m.ic : "";
       if (g) {
         const b = document.createElement("div");
         b.className = "m2-exbadge"; b.textContent = g; b.title = m.t;
@@ -260,7 +260,7 @@ export class Map2D {
       }
       if (m.k.startsWith("ex_") || m.k === "transit") {
         const lab = document.createElement("div");
-        lab.className = "m2-lab tk-3d-" + m.k;
+        lab.className = "m2-lab tk-3d-" + m.k + un(m.t);
         lab.textContent = m.t.replace(/ \(.*$/, "").replace(" ✓ toujours ouverte", "");
         this.layer.appendChild(lab);
         this.els.push({ el: lab, m, fl, u: m.x * this.iw, v: m.y * this.ih, label: true });

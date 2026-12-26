@@ -5,7 +5,7 @@
   "description": "Obsidian plugin of the Tarkov vault: quest, item and map pages, raid planner, 3D maps",
   "scripts": {
     "build": "esbuild src/main.js --bundle --format=cjs --platform=browser --target=es2020 --minify --external:obsidian --outfile=../../.obsidian/plugins/tarkov-db/main.js && node -e \"require('fs').copyFileSync('src/styles.css','../../.obsidian/plugins/tarkov-db/styles.css')\"",
-    "build:app": "esbuild src/app/main.js --bundle --format=iife --platform=browser --target=es2020 --minify --outfile=../../_app/app.js && esbuild src/map3d.js --bundle --format=esm --platform=browser --target=es2020 --minify --outfile=../../_app/map3d.js && node -e \"for (const f of ['index.html','app.css','manifest.json']) require('fs').copyFileSync('src/app/'+f,'../../_app/'+f); require('fs').cpSync('src/app/pictos','../../_app/pictos',{recursive:true})\"",
+    "build:app": "esbuild src/app/main.js --bundle --format=iife --platform=browser --target=es2020 --minify --outfile=../../_app/app.js && esbuild src/map3d.js --bundle --format=esm --platform=browser --target=es2020 --minify --outfile=../../_app/map3d.js && node -e \"for (const f of ['index.html','app.css','manifest.json','astuces.json']) require('fs').copyFileSync('src/app/'+f,'../../_app/'+f); require('fs').cpSync('src/app/pictos','../../_app/pictos',{recursive:true})\"",
     "icons": "node gen-icons.mjs"
   },
   "devDependencies": {

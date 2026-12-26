@@ -5,7 +5,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { floorBase, floorOf } from "./logic.js";
+import { floorBase, floorOf, un, UN_PIN } from "./logic.js";
 import { ICONS } from "./icons.js";
 import { KINDS, DEFAULT_KINDS, PLAN_CSS, floorLabel, viewBox, floorImage, planCss } from "./plan.js";
 export { KINDS, DEFAULT_KINDS, floorLabel, floorImage }; // older imports (the vault plugin) still find them here
@@ -124,7 +124,7 @@ export class Map3D {
     for (let i = 0; i < this.floors.length; i++) {
       let canvas;
       try {
-        canvas = await floorImage(this.svgText, this.floors, i, Math.min(size, this.renderer.capabilities.maxTextureSize), planCss(this.opts.key));
+        canvas = await floorImage(this.svgText, this.floors, i, Math.min(size, this.renderer.capabilities.maxTextureSize), planCss(this.opts.key, this.opts.bw));
       } catch (e) {
         if (i === 0) throw e;
         continue;
@@ -204,7 +204,7 @@ export class Map3D {
 
   addSprite(m) {
     const big = m.k === "player";
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: markerTexture(m.k), sizeAttenuation: false, depthTest: false, transparent: true }));
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: markerTexture(m.ic === UN_PIN ? "untar" : m.k), sizeAttenuation: false, depthTest: false, transparent: true }));
     const sz = big ? 0.05 : m.k === "quest" ? 0.04 : 0.032;
     s.scale.set(sz, sz, 1);
     s.renderOrder = big ? 200 : 100;
@@ -213,7 +213,7 @@ export class Map3D {
     this.sprites.push(s);
     if (m.k.startsWith("ex_") || m.k === "transit") {
       const div = document.createElement("div");
-      div.className = "tk-3d-exlabel tk-3d-" + m.k;
+      div.className = "tk-3d-exlabel tk-3d-" + m.k + un(m.t);
       div.textContent = m.t.replace(/ \(.*$/, "").replace(" ✓ toujours ouverte", "");
       const lab = new CSS2DObject(div);
       lab.center.set(0.5, -0.6);

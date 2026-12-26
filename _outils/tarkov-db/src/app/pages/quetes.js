@@ -1,7 +1,7 @@
 // Quest list (compact, like the in-game Quests screen) and one quest's wiki-like page.
 import { store } from "../store.js";
 import { tierDone, inMode, questStatus, scavOk, score, MODES } from "../../logic.js";
-import { img, ibg, wfr, link, names, itemChip, trader, statusBadge, statusSelect, statusButton, objTick, filterBar, more, title, money } from "../ui.js";
+import { img, ibg, wfr, link, names, itemChip, trader, statusBadge, statusSelect, statusButton, objTick, filterBar, more, title, money, unTag } from "../ui.js";
 import { progressBar, prepareRaid } from "./cartes.js";
 import { photo } from "../ui.js";
 import { BUILD_STATS } from "./autres.js";
@@ -110,6 +110,7 @@ export function pageQuete(main, id) {
   meta.createSpan({ text: `${q.xp.toLocaleString("fr-FR")} XP` });
   meta.createSpan({ text: { both: "PvP + PvE", pvp: "PvP", pve: "PvE" }[q.mode] });
   if (q.kappa) meta.createSpan({ cls: "b-tag kappa", text: "Kappa" });
+  unTag(meta, q.n, ...q.obj.map((o) => o.t));
   if (q.lk) meta.createSpan({ cls: "b-tag", text: "Lightkeeper" });
   if (!q.maps.length && (q.mx || []).length) meta.createSpan({ cls: "b-tag", text: q.mx.join(", ") + " · pas de plan" });
   const sr = info.createDiv({ cls: "b-meta" });

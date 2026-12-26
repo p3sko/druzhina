@@ -11,8 +11,9 @@ export const KINDS = {
   key: { label: "Serrures", color: "#b8912f", icon: "key" },
   loot: { label: "Butin de valeur", color: "#d9d4c4", icon: "diamond" },
   hazard: { label: "Dangers", color: "#e2632b", icon: "alert-triangle" },
-  spawn: { label: "Apparitions PMC", color: "#4a7fd0", icon: "crosshair" },
+  spawn: { label: "Apparitions PMC", color: "#b9c2ca", icon: "crosshair" },
   pin: { label: "Mes épingles", color: "#d14a8a", icon: "map-pin" },
+  untar: { label: "UNTAR", color: "#5b92e5", icon: "shield" }, // my pins on their posts: no source gives positions yet
   story: { label: "Histoire", color: "#b98cf0", icon: "flag" },
   player: { label: "Ma position", color: "#25c6da", icon: "current-location" },
 };
@@ -36,7 +37,9 @@ export const MAP_CSS = {
   factory: ".building{stroke:#6e6650!important;stroke-width:.6px!important}.floor{stroke:#6e6650!important;stroke-width:.6px!important}",
 };
 MAP_CSS["night-factory"] = MAP_CSS.factory;
-export const planCss = (key) => PLAN_CSS + (MAP_CSS[key] || "");
+// bw: the PvP look, every colour turned into its grey once, in the text (a CSS filter would cost at each frame)
+const grey = (h) => { const n = parseInt(h.slice(1), 16), v = Math.round(0.3 * (n >> 16) + 0.59 * ((n >> 8) & 255) + 0.11 * (n & 255)).toString(16).padStart(2, "0"); return "#" + v + v + v; };
+export const planCss = (key, bw) => { const css = PLAN_CSS + (MAP_CSS[key] || ""); return bw ? css.replace(/#[0-9a-f]{6}\b/gi, grey) : css; };
 
 export function floorLabel(name) {
   const m = /^(\d+)(st|nd|rd|th) Floor$/.exec(name || "");

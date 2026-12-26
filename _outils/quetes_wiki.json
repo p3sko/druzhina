@@ -24,5 +24,37 @@
     "Inspecter le second baraquement de gardes sur Base militaire"
    ]
   ]
+ },
+ {
+  "id": "wiki-the-guiding-hand-trails",
+  "en": "The Guiding Hand - Trails",
+  "fr": "La main qui guide - Les sentiers",
+  "trader": "5c0647fdd443bc2504c2d371",
+  "ll": 2,
+  "lvl": 9,
+  "map": "lighthouse",
+  "apres": [
+   "wiki-the-guiding-hand-failed-retreat"
+  ],
+  "xp": 28000,
+  "roubles": 275000,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Trails",
+  "obj": [
+   [
+    "Find traces of Povodyr at the transition areas between Lighthouse and Shoreline",
+    "Lire la note de Povodyr sur le corps, au transit Phare → Littoral",
+    "lighthouse"
+   ],
+   [
+    "Find traces of Povodyr at the transition areas between Lighthouse and Woods",
+    "Lire la note de Povodyr sur le corps, au transit Bois → Phare",
+    "woods"
+   ],
+   [
+    "Find traces of Povodyr at the transition areas between Customs and Reserve",
+    "Lire la note de Povodyr sur le corps, au transit Douanes → Base militaire",
+    "customs"
+   ]
+  ]
  }
 ]

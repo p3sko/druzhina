@@ -1,6 +1,6 @@
 // Small DOM toolkit of the app (same helper names as Obsidian's, so map3d.js runs in both) + shared widgets.
 import { store } from "./store.js";
-import { STATUS_LABEL, norm, rub } from "../logic.js";
+import { STATUS_LABEL, norm, rub, un } from "../logic.js";
 
 const P = HTMLElement.prototype;
 if (!P.createEl) {
@@ -57,10 +57,13 @@ export function link(parent, hash, text, cls = "") {
 }
 
 // FR name with the English one beside it (the user reads both, and the wiki/videos are English)
+export const unTag = (parent, ...texts) => { if (un(...texts)) parent.createSpan({ cls: "b-tag un", text: "UNTAR" }); };
+
 export function names(parent, fr, en, hash, cls = "") {
   const box = parent.createSpan({ cls: "b-names " + cls });
   if (hash) link(box, hash, fr); else box.createSpan({ text: fr });
   if (en && norm(en) !== norm(fr)) box.createSpan({ cls: "b-en", text: en });
+  unTag(box, fr, en);
   return box;
 }
 
@@ -69,7 +72,7 @@ export const ibg = (it) => " ibg" + (it && it.bg ? " ibg-" + it.bg : "");
 
 export function itemChip(parent, id, count, opts = {}) {
   const it = store.db.items[id];
-  const box = parent.createEl("a", { cls: "b-chip" + (opts.fir ? " b-fir" : ""), href: "#/objet/" + id });
+  const box = parent.createEl("a", { cls: "b-chip" + (opts.fir ? " b-fir" : "") + (it ? un(it.n, it.en) : ""), href: "#/objet/" + id });
   img(box, it && it.img, "xs" + ibg(it));
   box.createSpan({ text: (count ? count + "× " : "") + (it ? (opts.short ? it.s : it.n) : id) });
   if (it) box.title = it.n + (it.en && it.en !== it.n ? " — " + it.en : "") + (opts.fir ? " (trouvé en raid)" : "");
@@ -185,7 +188,7 @@ export function trendTag(parent, it, min = 5) {
 // the season's flea market starts closed: open once the source has prices for it
 export const fleaOpen = () => store.settings.flea && (store.settings.mode !== "saison" || !!(store.db.saison || {}).marche);
 export const flea = (it) => (fleaOpen() ? market(it) : 0);
-export const seasonNote = (el, text) => { if (store.settings.mode === "saison") el.createDiv({ cls: "b-warn", text: "Saison : " + text }); };
+export const seasonNote = (el, text) => { if (store.settings.mode === "saison") el.createDiv({ cls: "b-warn" + un(text), text: "Saison : " + text }); };
 // the market price as a measure of what an item is worth, flea unlocked or not (gains of crafts and barters)
 export const market = (it) => ((store.settings.mode === "pve" && it && it.pp != null ? it.pp : store.settings.mode === "saison" && it && it.ps ? it.ps : it && it.p) || 0);
 

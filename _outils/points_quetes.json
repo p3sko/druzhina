@@ -1,0 +1,69 @@
+{
+ "wiki-the-guiding-hand-failed-retreat-1": {
+  "map": "reserve",
+  "x": 215.99,
+  "y": -6.34,
+  "z": -202.36
+ },
+ "wiki-the-guiding-hand-failed-retreat-2": {
+  "map": "reserve",
+  "x": 162.9,
+  "y": -6,
+  "z": -234.1
+ },
+ "wiki-the-guiding-hand-failed-retreat-3": {
+  "map": "reserve",
+  "x": 191.3,
+  "y": -6,
+  "z": -214
+ },
+ "wiki-the-guiding-hand-trails-1": {
+  "map": "lighthouse",
+  "x": -338.35,
+  "y": 17.54,
+  "z": -165.53,
+  "pres": true
+ },
+ "wiki-the-guiding-hand-trails-2": {
+  "map": "woods",
+  "x": 496.04,
+  "y": -16.73,
+  "z": 348.29,
+  "pres": true
+ },
+ "wiki-the-guiding-hand-trails-3": {
+  "map": "customs",
+  "x": 650.64,
+  "y": 1.59,
+  "z": 124.94,
+  "pres": true
+ },
+ "6a763f75f576e81b8e6b8f67": {
+  "map": "lighthouse",
+  "x": -17,
+  "y": 14,
+  "z": -824,
+  "pres": true
+ },
+ "6a763f7f1ededcaf200ca692": {
+  "map": "lighthouse",
+  "x": -17,
+  "y": 14,
+  "z": -824,
+  "pres": true
+ },
+ "6a763f8ad239ab959b01b406": {
+  "map": "lighthouse",
+  "x": 110.59,
+  "y": 6.78,
+  "z": -962.8,
+  "pres": true
+ },
+ "6a7644f49281c8eb4d773659": {
+  "map": "lighthouse",
+  "x": 180.66,
+  "y": 1.18,
+  "z": -485.94,
+  "pres": true
+ }
+}

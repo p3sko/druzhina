@@ -40,6 +40,7 @@ SPEC_TRAD = ROOT / "_outils" / "traductions_objectifs.json"  # {english objectiv
 SPEC_QNAMES = ROOT / "_outils" / "traductions_quetes.json"  # {english quest title: French}
 SPEC_WIKI_QUESTS = ROOT / "_outils" / "quetes_wiki.json"  # quests the wiki has before tarkov.dev; each one goes when tarkov.dev lists it
 TIERS = ROOT / "_data" / "paliers.json"  # {quest id: [loyalty level, finished quests of that level]} (import_wiki.py)
+SPEC_POINTS = ROOT / "_outils" / "points_quetes.json"  # {objective id: point} the wiki shows and tarkov.dev has not yet; world metres, "pres": spot known roughly
 SPEC_SEASON = ROOT / "_outils" / "saison.json"  # current season: wiki page, French effects, suggested builds
 SPEC_PATCHES = ROOT / "_outils" / "patchs.json"  # game patches summed up in French, newest first (app: Nouveautés)
 SPEC_INAMES = ROOT / "_outils" / "traductions_objets.json"  # {english item name: French}
@@ -260,6 +261,7 @@ class Data:
                 self.by_en.setdefault(k.lower(), i["id"])
         self.map_by_id = {m["id"]: m for m in self.maps.values()}
         self.add_wiki_quests(json.loads(SPEC_WIKI_QUESTS.read_text(encoding="utf-8")) if SPEC_WIKI_QUESTS.exists() else [])
+        self.add_points(json.loads(SPEC_POINTS.read_text(encoding="utf-8")) if SPEC_POINTS.exists() else {})
         self.add_tiers(json.loads(TIERS.read_text(encoding="utf-8")) if TIERS.exists() else {})
 
     def add_tiers(self, tiers):
@@ -276,6 +278,15 @@ class Data:
             n = max([n, *(r.get("value") or 0 for r in counters(t))])
             t["tier"] = [(has or {}).get("value") or ll, n]
 
+    def add_points(self, points):
+        """Places the objectives tarkov.dev gives no position for; its own position wins as soon as it has one."""
+        map_id = {m["normalizedName"]: m["id"] for m in self.maps.values()}
+        for t in {id(t): t for t in [*self.tasks.values(), *self.pve_tasks.values()]}.values():
+            for o in t.get("objectives") or []:
+                p = points.get(o["id"])
+                if p and not any(z.get("position") for z in o.get("zones") or []) and not o.get("possibleLocations"):
+                    o["zones"] = [{"map": map_id[p["map"]], "position": {"x": p["x"], "y": p["y"], "z": p["z"], "pres": p.get("pres")}}]
+
     def add_wiki_quests(self, quests):
         """Quests known only to the wiki so far, in tarkov.dev's shape.
         shortcut: progress ticked on one is not carried to the real quest, add an id map if it ever holds many quests"""
@@ -286,13 +297,13 @@ class Data:
                 continue
             tid, objs = q["id"], []
             self.en[tid + " name"], self.fr[tid + " name"] = q["en"], q["fr"]
-            for n, (en, fr) in enumerate(q["obj"]):
+            for n, (en, fr, *where) in enumerate(q["obj"]):  # where: its own map, when the quest spans several
                 oid = f"{tid}-{n + 1}"
                 self.en[oid], self.fr[oid] = en, fr
-                objs.append({"id": oid, "description": oid, "type": "visit", "optional": False, "zones": [], "maps": [map_id[q["map"]]]})
+                objs.append({"id": oid, "description": oid, "type": "visit", "optional": False, "zones": [], "maps": [map_id[(where or [q["map"]])[0]]]})
             self.tasks[tid] = self.pve_tasks[tid] = {
                 "id": tid, "name": tid + " name", "normalizedName": tid, "trader": q["trader"], "wikiLink": q["wiki"], "minPlayerLevel": q["lvl"],
-                "taskRequirements": [], "traderRequirements": [{"requirementType": "level", "compareMethod": ">=", "value": q["ll"], "trader": q["trader"]}],
+                "taskRequirements": [{"task": r, "status": ["complete"]} for r in q.get("apres", [])], "traderRequirements": [{"requirementType": "level", "compareMethod": ">=", "value": q["ll"], "trader": q["trader"]}],
                 "objectives": objs, "experience": q["xp"], "factionName": "Any",
                 "finishRewards": {"items": [{"item": "5449016a4bdc2d6f028b456f", "count": q["roubles"]}]}}
             self.task_ids.add(tid)
@@ -569,9 +580,44 @@ def boss_zone(name):
     return "" if re.fullmatch(r"\d?[A-Za-z]*[A-Z]{2,}\w*\d+|\w*(Spawn|Ambush|Snipe|Zone)\w*\d*", name or "") else name
 
 
+# what an exit asks for, from the wiki's English text: tarkov.dev only knows payments and items to hand over
+WIKI_EXIT = [
+    (r"Green flares? = Open", "ouverte seulement si feu vert"),
+    (r"Red Rebel", "piolet Red Rebel + paracorde, sans gilet pare-balles"),
+    (r"No backpack", "sans sac à dos"),
+    (r"Arrives between (\d+) and (\d+) minutes left", r"train : arrive entre \1 et \2 min restantes, repart 7 min après"),
+    (r"Only available (\d+) min after", r"ouverte après \1 min de raid"),
+    (r"Flush urinal", "activer : courant à la centrale, urinoir du Burger Spot, puis Carte d'accès -11SR"),
+    (r"Activate lever in warehouse #4", "activer : levier de l'entrepôt 4, puis Clé ZB-1013"),
+    (r"Activate the lever in the shack", "activer : levier de la cabane à l'ouest du pion blanc, ouverte 4 min"),
+    (r"underground ?bunker system", "activer : courant du bunker, puis bouton près de la porte"),
+    (r"Restore power in the basement, (?:room|opposite of room) (\w+)", r"activer : courant au sous-sol, vers la salle \1"),
+    (r"Open the gate in (?:room|cabin) (\w+)", r"activer : portail depuis la salle \1"),
+    (r"Sink the water", "activer : vidange de l'eau, salle B1"),
+    (r"Used to open the door", "clé de la sortie de secours de l'usine"),
+]
+
+
+def wiki_exit(rows, name):
+    """The condition the wiki gives a PMC exit ("" = none); an exit the wiki does not list is not called open."""
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+    if not rows:
+        return ""
+    row = next((r for r in rows if norm(r["n"]) == norm(name)), None)
+    if row is None:
+        return "à vérifier : le wiki ne connaît pas cette sortie"
+    for pat, fr in WIKI_EXIT:
+        hit = re.search(pat, row.get("txt") or "", re.I)
+        if hit:
+            return hit.expand(fr)
+    return ""
+
+
 def build_maps(w, d, tips):
     """Map notes + marker JSON for the interactive map plugin."""
     index = []
+    wiki_file = ROOT / "_data" / "wiki.json"
+    wiki_maps = json.loads(wiki_file.read_text(encoding="utf-8")).get("maps", {}) if wiki_file.exists() else {}
     for m in d.maps.values():
         key = m["normalizedName"]
         if key in SKIP_MAPS:
@@ -611,6 +657,8 @@ def build_maps(w, d, tips):
             coop = "coop" in (e["name"] + ename).lower().replace("-", "")
             if coop:
                 conds.append("coop PMC + Scav")
+            if not conds and fac != "scav":
+                conds += filter(None, [wiki_exit((wiki_maps.get(key) or {}).get("extracts"), d.en_(e["name"]))])
             easy = fac in ("pmc", "shared") and not conds
             extracts.append((fac, ename, conds, easy))
             if frac and e.get("position"):
@@ -653,7 +701,7 @@ def build_maps(w, d, tips):
                 for p in pts[:4]:
                     if frac:
                         fx, fy = frac(p["x"], p["z"])
-                        markers.append({"x": fx, "y": fy, "h": round(p.get("y") or 0, 1), "k": "quest", "t": f"{tname} : {d.t(o.get('description') or '')}"[:160],
+                        markers.append({"x": fx, "y": fy, "h": round(p.get("y") or 0, 1), "k": "quest", "t": f"{tname} : {d.t(o.get('description') or '')}"[:140] + (" (endroit approximatif)" if p.get("pres") else ""),
                                         "n": safe(tname), "q": tname, "kappa": bool(t.get("kappaRequired"))})
         keys_here = {}
         for lk in m.get("locks") or []:
@@ -1800,7 +1848,7 @@ def build_db(w, d, all_tasks, eff):
                       "pp": d.pve_prices.get(iid),
                       "tr": i.get("changeLast48hPercent") or None, "tp": d.pve_trend.get(iid) or None,
                       "sell": best_offer(i.get("sellToTrader"), max), "buy": best_offer(i.get("buyFromTrader"), min),
-                      "am": ammo_stats(i),
+                      "am": ammo_stats(i), **pack_stats(i),
                       **({"nb": 1} if iid in season["unsold"] and i.get("buyFromTrader") else {}),
                       **({"ps": season["prices"][iid]} if season["prices"].get(iid) else {}),
                       "note": iid in w.uids, "wiki": i.get("wikiLink"), "u": uses.get(iid)}
@@ -1891,7 +1939,28 @@ def build_all(w, d):
     return w
 
 
+def pack_stats(i):
+    """What the PvP tips page ranks: a case's slots inside, a headset's gain in hearing distance and its distortion (%)."""
+    p = i.get("properties") or {}
+    if p.get("propertiesType") == "ItemPropertiesContainer" and (p.get("capacity") or 0) > (i.get("width") or 0) * (i.get("height") or 0):
+        return {"cap": p["capacity"]}
+    if p.get("distanceModifier"):
+        return {"ear": [round((p["distanceModifier"] - 1) * 100, 1), round((p.get("distortion") or 0) * 100)]}
+    return {}
+
+
 def self_test():
+    rows = [{"n": "D-2", "txt": "PMC"}, {"n": "Pier Boat", "txt": "PMC · Green flare = Open"}, {"n": "Armored Train", "txt": "Arrives between 20 and 15 minutes left"}]
+    assert wiki_exit(rows, "D-2") == "" and wiki_exit([], "X") == "" and wiki_exit(rows, "Pier boat") == "ouverte seulement si feu vert"
+    assert "entre 20 et 15" in wiki_exit(rows, "Armored Train") and wiki_exit(rows, "Hole").startswith("à vérifier")
+    assert pack_stats({"width": 2, "height": 2, "properties": {"propertiesType": "ItemPropertiesContainer", "capacity": 49}}) == {"cap": 49}
+    assert pack_stats({"properties": {"distanceModifier": 1.135, "distortion": 0.08}}) == {"ear": [13.5, 8]} and pack_stats({}) == {}
+    d = object.__new__(Data)  # a wiki point fills a gap, never replaces tarkov.dev's own position
+    d.maps, d.pve_tasks = {"m": {"normalizedName": "woods", "id": "m"}}, {}
+    own = [{"map": "m", "position": {"x": 9}}]
+    d.tasks = {"t": {"objectives": [{"id": "a", "zones": []}, {"id": "b", "zones": own}]}}
+    d.add_points({k: {"map": "woods", "x": 1, "y": 2, "z": 3} for k in "ab"})
+    assert d.tasks["t"]["objectives"][0]["zones"][0]["position"]["x"] == 1 and d.tasks["t"]["objectives"][1]["zones"] is own
     assert boss_zone("1BD1PortAmbush1") == "" and boss_zone("2VSRFPassMiddle15") == "" and boss_zone("Bâtiments K") == "Bâtiments K"
     assert caliber("Caliber556x45NATO") == "556x45 NATO"
     assert armor_class(47) == 4 and armor_class(75) == 6 and armor_class(None) == 0

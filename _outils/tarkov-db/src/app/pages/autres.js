@@ -1,6 +1,6 @@
 // Hideout, ammo, gunsmith builds, profitable crafts, barters, my raids, Kappa / Lightkeeper progress.
 import { store } from "../store.js";
-import { inMode, questStatus, score, MODES } from "../../logic.js";
+import { inMode, questStatus, score, MODES, un } from "../../logic.js";
 import { img, link, names, itemChip, trader, statusBadge, filterBar, more, title, money, table, dur, flea, fleaOpen, seasonNote, market, buyCell } from "../ui.js";
 import { craftRow, barterRow, stillNeeded, itemSource } from "./objets.js";
 
@@ -406,11 +406,11 @@ export function pageNouveautes(main) {
   for (const [i, p] of (db.patchs || []).entries()) { // the latest patch open, older ones folded
     const d = main.createEl("details", { cls: "b-sec" });
     d.open = i === 0;
-    d.createEl("summary", { cls: "b-sub", text: `Patch ${p.v} (${p.date}) — ${p.titre}` });
+    d.createEl("summary", { cls: "b-sub" + (un(p.titre) && " b-un-h"), text: `Patch ${p.v} (${p.date}) — ${p.titre}` });
     for (const [t, lines] of p.blocs) {
       d.createDiv({ cls: "b-sub", text: t });
       const ul = d.createEl("ul");
-      for (const l of lines) ul.createEl("li", { text: l });
+      for (const l of lines) ul.createEl("li", { cls: un(t, l), text: l });
     }
     d.createEl("a", { href: p.url, text: "Notes officielles (en anglais)", attr: { target: "_blank", rel: "noopener" } });
   }
@@ -446,9 +446,9 @@ export function pageSaison(main) {
   title(main, "Perso saisonnier", "Сезон", "h1");
   main.createDiv({ cls: "b-muted", text: `${cfg.nom || "Saison"}${cfg.fin ? `, jusqu'au ${cfg.fin.split("-").reverse().join("/")}` : ""}. Clique tes modificateurs : les malus paient les bonus. Points lus sur le wiki, relus chaque jour.` });
   if ((cfg.regles || []).length) {
-    title(main, "Règles de la saison", null, "h2");
+    title(main, "Règles de la saison", null, "h2").classList.add("b-un-h");
     const ul = main.createEl("ul", { cls: "b-list" });
-    for (const r of cfg.regles) ul.createEl("li", { text: r });
+    for (const r of cfg.regles) ul.createEl("li", { cls: un(r), text: r });
     title(main, "Mes modificateurs", null, "h2");
   }
   if (!mods.length) { main.createDiv({ cls: "b-empty", text: "Liste des modificateurs pas encore lue sur le wiki." }); return; }

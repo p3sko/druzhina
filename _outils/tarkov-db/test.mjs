@@ -1,7 +1,7 @@
 // node _outils/tarkov-db/test.mjs  — checks the pure logic of the plugin, plus the real db.json shape
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { setLoyalty, inMode, seasonMarkers, bossChances, mergeStatus, available, questStatus, itemsToFind, score, floorBase, floorOf, scavOk, setLevel, exitParts } from "./src/logic.js";
+import { setLoyalty, inMode, seasonMarkers, bossChances, mergeStatus, available, questStatus, itemsToFind, score, floorBase, floorOf, scavOk, setLevel, exitParts, pvpHelp, un, spaceGain, headsets } from "./src/logic.js";
 
 // manual beats an older log event, a newer log event beats manual, manual null = not started
 const logs = { pve: { a: ["en cours", 100], b: ["en cours", 300] } };
@@ -12,6 +12,9 @@ assert.deepEqual(exitParts("Sentier vers la rivière (fusée détresse) (fusée 
 assert.deepEqual(exitParts("Bunker des contrebandiers (ZB-1012) (donner 1× Note)"), { name: "Bunker des contrebandiers (ZB-1012)", free: false, cond: "donner 1× Note" });
 assert.deepEqual(exitParts("Passage côté lac (donner 1× Carte des champs de mines (phare))"), { name: "Passage côté lac", free: false, cond: "donner 1× Carte des champs de mines (phare)" });
 assert.equal(exitParts("ZB-013 (activer : levier (sous-sol))").name, "ZB-013");
+assert.deepEqual(exitParts("D-2 (activer : courant du bunker)"), { name: "D-2", free: false, cond: "activer : courant du bunker" });
+assert.deepEqual(exitParts("Bouche d'égout (sans sac à dos)"), { name: "Bouche d'égout", free: false, cond: "sans sac à dos" });
+assert.equal(exitParts("Trou (à vérifier : le wiki)").free, false);
 assert.deepEqual(exitParts("Go Kart ✓ toujours ouverte"), { name: "Go Kart", free: true, cond: "" });
 assert.equal(exitParts("Transit → Le labo (Dark)").name, "Transit → Le labo (Dark)");
 assert.deepEqual(st.pve.a, ["terminée", 200]);
@@ -73,6 +76,22 @@ assert.equal(floorOf(floors, -2), 3);
 
 // the real catalogue has what the pages read
 const real = JSON.parse(readFileSync(new URL("../../_data/db.json", import.meta.url), "utf8"));
+{ // PvP help: distances in metres (the map's height scaled), the most exposed point counts, exposed quests first
+  const mk = (k, x, y, q) => ({ k, x, y, q, t: k }), d = { w: 100, h: 50, frac_per_m: 0.001, markers: [mk("spawn", 0, 0), mk("ex_pmc", 0.3, 0), mk("ex_scav", 0.1, 0),
+    mk("quest", 0.1, 0, "A"), mk("quest", 0.9, 0, "A"), mk("quest", 0, 0.1, "B"), mk("quest", 0.5, 0, "C")] };
+  const r = pvpHelp(d, ["A", "B", "C", "none"]);
+  assert.deepEqual(r.map((x) => [x.q, x.n, x.spawn, x.risk]), [["B", 1, 50, "hot"], ["A", 2, 100, "mid"], ["C", 1, 500, "calm"]]);
+  assert.equal(r[1].exit.m, 200); assert.deepEqual(pvpHelp(null, ["A"]), []);
+  assert.equal(un("Casque UNTAR"), " un"); assert.equal(un("Un casque", "Run"), "");
+}
+{ // tips page rankings: cheapest freed slot first, barter-only cases last, unobtainable ones out; one line per headset
+  const db = { barters: [{ out: [["thicc", 1]] }], items: { a: { w: 2, h: 2, cap: 14, buy: ["t", 100, 1] }, b: { w: 1, h: 1, cap: 11, p: 50 }, thicc: { w: 5, h: 3, cap: 196 }, event: { w: 1, h: 1, cap: 99 },
+    h1: { n: "X (noir)", ear: [10, 5] }, h2: { n: "X (vert)", ear: [10, 5], p: 7 }, h3: { n: "Y", ear: [13.5, 8] } } }, f = (it) => it.p || 0;
+  assert.deepEqual(spaceGain(db, f).map((r) => [r.id, r.gain, r.price]), [["b", 10, 50], ["a", 10, 100], ["thicc", 181, 0]]);
+  assert.deepEqual(headsets(db, f).map((r) => r.id), ["h3", "h2"]);
+}
+const tips = JSON.parse(readFileSync(new URL("./src/app/astuces.json", import.meta.url), "utf8"));
+assert.ok(tips.sections.every((s) => s.tips.every(([t, k, src]) => t && ["data", "sur", "partage", "avis"].includes(k) && src.every((i) => tips.sources[i]))));
 const q = Object.values(real.quests);
 assert.ok(q.length > 400 && q.every((x) => x.n && Array.isArray(x.obj) && Array.isArray(x.maps)));
 assert.ok(Object.values(real.items).filter((i) => i.img).length / Object.keys(real.items).length > 0.95);
