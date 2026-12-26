@@ -1,0 +1,28 @@
+[
+ {
+  "id": "wiki-the-guiding-hand-failed-retreat",
+  "en": "The Guiding Hand - Failed Retreat",
+  "fr": "La main qui guide - Retraite manquée",
+  "trader": "5c0647fdd443bc2504c2d371",
+  "ll": 2,
+  "lvl": 9,
+  "map": "reserve",
+  "xp": 28000,
+  "roubles": 275000,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Failed_Retreat",
+  "obj": [
+   [
+    "Investigate the Woods transit area on Reserve",
+    "Inspecter la zone de transit vers Bois sur Base militaire"
+   ],
+   [
+    "Investigate the first guard barracks on Reserve",
+    "Inspecter le premier baraquement de gardes sur Base militaire"
+   ],
+   [
+    "Investigate the second guard barracks on Reserve",
+    "Inspecter le second baraquement de gardes sur Base militaire"
+   ]
+  ]
+ }
+]

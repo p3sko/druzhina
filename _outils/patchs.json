@@ -1,0 +1,41 @@
+[
+ {
+  "v": "1.4.0.0",
+  "date": "2026-12-26",
+  "titre": "Saison 2 : UNTAR Control",
+  "url": "https://www.escapefromtarkov.com/news/id/428",
+  "blocs": [
+   [
+    "Dans tous les modes (PvE compris)",
+    [
+     "Nouveau lieu, End of the Line : un grand bunker soviétique sur plusieurs étages, relié à la base militaire. Ni plan ni extractions connus pour l'instant.",
+     "Pour y entrer : la suite de quêtes The Guiding Hand, chez Jaeger. Il faut avoir contacté la garnison du port par l'interphone (chapitre Excursion, « Tour » en anglais) et la fidélité 2 de Jaeger.",
+     "Nouveau boss, Povodyr, et ses Followers : étages supérieurs du bunker. Lui se déplace sans bruit, eux tirent à couvert.",
+     "Peacekeeper commerce maintenant en euros. Prix de rachat, offres et trocs de tous les marchands revus.",
+     "Navigateur GPS (chez Ragman) : direction et distance de la sortie, des arrêts du BTR et de certains points de quête. Brouillé par endroits.",
+     "Battle Pass saison 2 commun aux trois modes ; celui de la saison 1 reste accessible en archive.",
+     "Groupes limités à 4 joueurs. Munitions 5,7 x 28 mm rééquilibrées.",
+     "La figurine Wedge est acceptée pour New Beginning (prestiges 1 à 4). La caisse Streamer passe à 8 x 16 cases."
+    ]
+   ],
+   [
+    "Armes et équipement",
+    [
+     "HK G3 SEF, FAMAS G2 et HK 417A2, avec leurs accessoires ; munition 5,7 x 28 mm SS201.",
+     "Lunettes EOTech Vudu 3-9x32 et Trijicon VCOG 1-8x28, viseur Aimpoint CompM5, silencieux BlackHawk!.",
+     "Casques FELIN, Sentry et PASGT, porte-plaques FCPC V5, vision nocturne MINIE-D."
+    ]
+   ],
+   [
+    "Saison (PvP) seulement",
+    [
+     "Soldats de l'UNTAR sur les cartes : neutres au départ, hostiles pour tout le raid si tu les touches, ignores un avertissement, entres dans une zone scellée ou ouvres leurs caisses.",
+     "La radio UNTAR (début de leur suite de quêtes) évite de devenir leur ennemi à chaque tué : ils enquêtent d'abord.",
+     "Extractions changées sur 7 cartes : tenues par l'UNTAR, tardives, réservées aux solos, ou liées à une compétence ou à l'équipement. Véhicules payants en euros.",
+     "Pas d'assurance, soins, vivres, grands sacs et explosifs rares, marché aux puces en euros après une quête de Peacekeeper.",
+     "23 nouveaux modificateurs personnels."
+    ]
+   ]
+  ]
+ }
+]

@@ -1,0 +1,309 @@
+{
+  "_comment": "Stuff (loadout) definitions. Items use the exact ENGLISH in-game names (as on tarkov.dev); the importer resolves them, shows the French name, icon, cheapest trader and live price. Built from trader stock of patch 1.3.5 (data 2026-12-07) + community guides (dtgre 1.0, tarkovforge 2026). Edit freely, then rebuild.",
+  "kits": [
+    {
+      "titre": "Niv 1-10 · Polyvalent débutant (VPO-136)",
+      "tranche": "1–10", "situation": "Polyvalent (Douanes, Bois, Littoral)",
+      "idee": "Carabine 7.62x39 semi-auto précise et pas chère dès le départ, armure classe 3 et casque : le meilleur rapport prix / survie des premiers niveaux.",
+      "items": [
+        ["Arme", "Molot Arms VPO-136 Vepr-KM 7.62x39 carbine Default"],
+        ["Munitions", "7.62x39mm T-45M1 gzh"],
+        ["Armure", "NPP KlASS Kora-Kulon body armor (EMR)"],
+        ["Gilet", "WARTECH TV-109 + TV-106 chest rig (A-TACS FG)"],
+        ["Casque", "SSh-68 steel helmet (Olive Drab)"],
+        ["Casque audio", "GSSh-01 active headset"],
+        ["Sac", "VKBO army bag"],
+        ["Soin", "AI-2 medkit"],
+        ["Garrot", "Esmarch tourniquet"],
+        ["Attelle", "Immobilizing splint"],
+        ["Antidouleur", "Analgin painkillers"]
+      ],
+      "conseils": ["Tire au coup par coup en visant le thorax : la T-45M1 traverse les armures classe 2-3 des scavs et des PMC débutants.",
+                   "Le GSSh-01 est le casque audio le moins cher : c'est l'achat le plus rentable du kit (tu entends les pas bien plus loin).",
+                   "Assure l'arme et l'armure chez Prapor."],
+      "alternatives": ["Pas assez d'argent : SKS (kit « Budget serré ») ou AKS-74U (Prapor LL1).",
+                       "Pas de Kora-Kulon : PACA (Ragman LL1, classe 2)."]
+    },
+    {
+      "titre": "Niv 1-10 · Budget serré (SKS)",
+      "tranche": "1–10", "situation": "Raid à faible risque, quêtes scavs",
+      "idee": "Le kit le moins cher qui reste efficace : SKS, gilet léger, casque anti-émeute. Parfait pour les quêtes « tuer des scavs » sans peur de perdre.",
+      "items": [
+        ["Arme", "TOZ Simonov SKS 7.62x39 carbine Default"],
+        ["Munitions", "7.62x39mm FMJ"],
+        ["Armure", "PACA Soft Armor"],
+        ["Gilet", "CSA chest rig (Black)"],
+        ["Casque", "Kolpak-1S riot helmet"],
+        ["Soin", "AI-2 medkit"],
+        ["Garrot", "Esmarch tourniquet"]
+      ],
+      "conseils": ["Garde les meilleures balles trouvées en raid (PS, BP) pour les mettre en haut du chargeur.",
+                   "Joue les extractions ✅ sans condition (voir les fiches cartes)."],
+      "alternatives": ["Encore moins cher : récupère l'arme d'un scav avec le kit « Zéro à héros »."]
+    },
+    {
+      "titre": "Niv 1-10 · CQB Usine (Vityaz)",
+      "tranche": "1–10", "situation": "Combat rapproché (Usine, intérieur d'Échangeur)",
+      "idee": "Mitraillette 9 mm à cadence élevée pour les couloirs de l'Usine : légère, maniable, munitions très peu chères.",
+      "items": [
+        ["Arme", "PP-19-01 Vityaz 9x19 submachine gun Default"],
+        ["Munitions", "9x19mm Pst gzh"],
+        ["Armure", "NPP KlASS Kora-Kulon body armor (EMR)"],
+        ["Gilet", "Spiritus Systems Bank Robber chest rig (MultiCam Black)"],
+        ["Casque", "SSSh-94 SFERA-S helmet"],
+        ["Casque audio", "GSSh-01 active headset"],
+        ["Soin", "AI-2 medkit"],
+        ["Garrot", "Esmarch tourniquet"]
+      ],
+      "conseils": ["En 9 mm, vise la tête et les jambes face à un PMC en armure classe 4+.",
+                   "L'Usine dure 20 min : sors par une extraction proche dès que tes objectifs sont faits."],
+      "alternatives": ["MP5K (Peacekeeper LL1) ou Saiga-9 (Skier LL1)."]
+    },
+    {
+      "titre": "Niv 1-10 · Fusil à pompe (MP-133)",
+      "tranche": "1–10", "situation": "Combat rapproché, sécurité des bâtiments",
+      "idee": "Un pompe tue un scav en un coup et coûte presque rien. Balles « slug » pour la portée et les armures légères, chevrotine pour les jambes.",
+      "items": [
+        ["Arme", "MP-133 12ga pump-action shotgun Default"],
+        ["Munitions", "12/70 lead slug"],
+        ["Munitions (jambes)", "12/70 7mm buckshot"],
+        ["Armure", "PACA Soft Armor"],
+        ["Casque", "Kolpak-1S riot helmet"],
+        ["Soin", "AI-2 medkit"],
+        ["Garrot", "Esmarch tourniquet"]
+      ],
+      "conseils": ["La chevrotine vise les jambes : très efficace contre les joueurs en armure lourde.",
+                   "Recharge à chaque accalmie : 6 cartouches, c'est peu."],
+      "alternatives": ["MP-153 semi-auto dès Jaeger LL2 (kit niv 10-20)."]
+    },
+    {
+      "titre": "Niv 1-10 · Longue distance (Mosin)",
+      "tranche": "1–10", "situation": "Grandes cartes (Bois, Littoral, Phare)",
+      "idee": "Fusil à verrou 7.62x54R : un tir au thorax tue un scav, deux tirs un PMC léger. Idéal pour apprendre les grandes cartes à distance.",
+      "items": [
+        ["Arme", "Mosin 7.62x54R bolt-action rifle (Infantry) Default"],
+        ["Munitions", "7.62x54mm R HP BT"],
+        ["Gilet", "Umka M33-SET1 hunter vest (Olive Drab)"],
+        ["Casque audio", "GSSh-01 active headset"],
+        ["Sac", "VKBO army bag"],
+        ["Soin", "AI-2 medkit"],
+        ["Garrot", "Esmarch tourniquet"]
+      ],
+      "conseils": ["Ajoute une lunette achetée à Jaeger ou Skier si tu en as les moyens.",
+                   "Prends un pistolet en arme secondaire pour les surprises à courte distance."],
+      "alternatives": ["VPO-215 Gornostay .366 (Jaeger LL1) avec .366 TKM EKO, encore moins cher."]
+    },
+    {
+      "titre": "Zéro à héros (pistolet)",
+      "tranche": "Tous niveaux", "situation": "Ruiné / test de carte sans risque",
+      "idee": "Presque rien à perdre : un pistolet, des soins de base, un sac. Tu tues un scav, tu prends son arme et tu ressors avec du butin.",
+      "items": [
+        ["Arme", "Makarov PM 9x18PM pistol Default"],
+        ["Munitions", "9x18mm PM Pst gzh"],
+        ["Sac", "Tactical sling bag (Khaki)"],
+        ["Bandage", "Aseptic bandage"],
+        ["Antidouleur", "Analgin painkillers"]
+      ],
+      "conseils": ["Approche les scavs en marchant lentement (molette), tire à la tête.",
+                   "Un raid scav est gratuit : alterne avec ce kit quand l'argent manque."],
+      "alternatives": []
+    },
+    {
+      "titre": "Niv 10-20 · Meta budget (AK-74N)",
+      "tranche": "10–20", "situation": "Polyvalent PvP",
+      "idee": "Le classique du début de wipe : AK-74N en 5.45 PS, gilet pare-balles classe 4 qui sert aussi de gilet tactique, casque classe 4.",
+      "items": [
+        ["Arme", "Kalashnikov AK-74N 5.45x39 assault rifle Default"],
+        ["Munitions", "5.45x39mm PS gs"],
+        ["Gilet pare-balles", "6B5-15 Zh-86 Uley armored rig (Flora)"],
+        ["Casque", "ZSh-1-2M helmet (Olive Drab)"],
+        ["Casque audio", "Peltor ComTac II headset (OD Green)"],
+        ["Sac", "WARTECH Berkut BB-102 backpack (A-TACS FG)"],
+        ["Soin", "AI-2 medkit"],
+        ["Bandage", "Army bandage"],
+        ["Garrot", "Esmarch tourniquet"],
+        ["Chirurgie", "CMS surgical kit"]
+      ],
+      "conseils": ["Mets 10 balles perforantes trouvées en raid (BT, BP, BS) en haut du chargeur, puis des PS.",
+                   "Le ComTac II n'est pas compatible avec tous les casques : vérifie dans l'inventaire."],
+      "alternatives": ["AKS-74N (crosse pliante) au même niveau.", "Sans Uley : Kirasa-N (Ragman LL2, classe 3) + gilet tactique."]
+    },
+    {
+      "titre": "Niv 10-20 · 7.62 qui tape (AKM)",
+      "tranche": "10–20", "situation": "Polyvalent, gros dégâts",
+      "idee": "AKM en 7.62x39 : plus de dégâts par balle que le 5.45, munitions T-45M1 disponibles dès Prapor LL1.",
+      "items": [
+        ["Arme", "Kalashnikov AKM 7.62x39 assault rifle Default"],
+        ["Munitions", "7.62x39mm T-45M1 gzh"],
+        ["Armure", "6B23-1 body armor (EMR) Default"],
+        ["Gilet", "UMTBS 6Sh112 Scout-Sniper chest rig (EMR)"],
+        ["Casque", "6B47 Ratnik-BSh helmet (Olive Drab)"],
+        ["Casque audio", "Peltor ComTac II headset (OD Green)"],
+        ["Soin", "AI-2 medkit"],
+        ["Garrot", "Esmarch tourniquet"],
+        ["Chirurgie", "CMS surgical kit"]
+      ],
+      "conseils": ["Recul fort : tire en rafales de 2-3 balles au-delà de 30 m.", "Prapor LL3 débloque la 7.62x39 PS (pén. 35)."],
+      "alternatives": ["AKMS (crosse pliante) au même prix."]
+    },
+    {
+      "titre": "Niv 10-20 · CQB semi-auto (MP-153)",
+      "tranche": "10–20", "situation": "Combat rapproché (Usine, Échangeur, Labos)",
+      "idee": "Fusil à pompe semi-automatique : plusieurs slugs en une seconde, dévastateur en intérieur.",
+      "items": [
+        ["Arme", "MP-153 12ga semi-automatic shotgun Default"],
+        ["Munitions", "12/70 FTX Custom Lite slug"],
+        ["Munitions (jambes)", "12/70 7mm buckshot"],
+        ["Gilet pare-balles", "6B5-15 Zh-86 Uley armored rig (Flora)"],
+        ["Casque", "ZSh-1-2M helmet (Olive Drab)"],
+        ["Casque audio", "GSSh-01 active headset"],
+        ["Soin", "AI-2 medkit"],
+        ["Garrot", "Esmarch tourniquet"]
+      ],
+      "conseils": ["La « flechette » (Jaeger LL3) perce mieux les armures."],
+      "alternatives": ["Saiga-12K ver.10 (Jaeger LL2), plus rapide à recharger avec des chargeurs."]
+    },
+    {
+      "titre": "Niv 10-20 · Furtif pour quêtes (VSK-94)",
+      "tranche": "10–20", "situation": "Quêtes avec silencieux, chasse discrète",
+      "idee": "Arme silencieuse 9x39 : les scavs et joueurs ont du mal à te localiser. Remplit les objectifs « avec silencieux ».",
+      "items": [
+        ["Arme", "KBP VSK-94 9x39 rifle Default"],
+        ["Munitions", "9x39mm SP-5 gs"],
+        ["Armure", "NPP KlASS Kora-Kulon body armor (EMR)"],
+        ["Gilet", "WARTECH TV-109 + TV-106 chest rig (A-TACS FG)"],
+        ["Casque audio", "GSSh-01 active headset"],
+        ["Soin", "AI-2 medkit"],
+        ["Garrot", "Esmarch tourniquet"]
+      ],
+      "conseils": ["Vise la tête : le 9x39 SP-5 perd vite de l'efficacité contre la classe 4+.",
+                   "Ne cours pas : un tireur silencieux qui court s'entend quand même."],
+      "alternatives": ["9A-91 (Prapor LL1) avec silencieux acheté chez Prapor."]
+    },
+    {
+      "titre": "Niv 20-30 · Assaut (AK-74M + porte-plaques)",
+      "tranche": "20–30", "situation": "Polyvalent PvP",
+      "idee": "AK-74M plus stable que l'AK-74N, porte-plaques classe 4, casque Maska : un kit solide pour les cartes moyennes.",
+      "items": [
+        ["Arme", "Kalashnikov AK-74M 5.45x39 assault rifle Default"],
+        ["Munitions", "5.45x39mm PS gs"],
+        ["Porte-plaques", "CQC Osprey MK4A plate carrier (Assault, MTP) Default"],
+        ["Casque", "Maska-1SCh bulletproof helmet (Olive Drab)"],
+        ["Casque audio", "MSA Sordin Supreme PRO-X/L headset"],
+        ["Sac", "Gruppa 99 T20 backpack (MultiCam)"],
+        ["Soin", "AI-2 medkit"],
+        ["Hémostatique", "CALOK-B hemostatic applicator"],
+        ["Chirurgie", "CMS surgical kit"]
+      ],
+      "conseils": ["Prapor LL4 débloque les 5.45 BT et 7N40 : vise ce niveau pour ce kit.",
+                   "Le Maska bloque le casque audio : vérifie la compatibilité, sinon prends un ZSh-1-2M."],
+      "alternatives": ["AK-105 ou AK-101 (Mechanic LL3) pour une version 5.56."]
+    },
+    {
+      "titre": "Niv 20-30 · AR 5.56 (ADAR → M4A1)",
+      "tranche": "20–30", "situation": "Polyvalent, faible recul",
+      "idee": "Plateforme AR très modulable. L'ADAR est l'entrée la moins chère, les munitions M855 (Peacekeeper LL3) font le travail.",
+      "items": [
+        ["Arme", "ADAR 2-15 5.56x45 carbine Default"],
+        ["Munitions", "5.56x45mm M855"],
+        ["Porte-plaques", "Eagle Industries MMAC plate carrier (Ranger Green) Default"],
+        ["Casque", "MSA ACH TC-2001 MICH Series helmet (Olive Drab)"],
+        ["Casque audio", "Peltor ComTac II headset (OD Green)"],
+        ["Sac", "LBT-8005A Day Pack backpack (MultiCam Black)"],
+        ["Soin", "AI-2 medkit"],
+        ["Hémostatique", "CALOK-B hemostatic applicator"]
+      ],
+      "conseils": ["L'ADAR est semi-auto : passe au M4A1 (Peacekeeper LL3) dès que possible pour le tir automatique."],
+      "alternatives": ["Colt M4A1 Carbine (Peacekeeper LL3), HK G36 C (Peacekeeper LL2)."]
+    },
+    {
+      "titre": "Niv 20-30 · Raid de nuit",
+      "tranche": "20–30", "situation": "Nuit (Bois, Douanes, Littoral)",
+      "idee": "Les raids de nuit sont moins peuplés et plus rentables. Lunettes de vision nocturne + arme stable.",
+      "items": [
+        ["Vision nocturne", "PNV-10T night vision goggles"],
+        ["Arme", "Kalashnikov AKS-74N 5.45x39 assault rifle Default"],
+        ["Munitions", "5.45x39mm PS gs"],
+        ["Gilet pare-balles", "6B5-15 Zh-86 Uley armored rig (Flora)"],
+        ["Casque audio", "Peltor ComTac II headset (OD Green)"],
+        ["Soin", "AI-2 medkit"],
+        ["Garrot", "Esmarch tourniquet"]
+      ],
+      "conseils": ["Les cultistes sortent la nuit sur Bois, Douanes et Littoral : ils empoisonnent au couteau, garde un antidote ou une trousse.",
+                   "Les PNV-10T se fixent sur un casque compatible ou sur leur propre harnais : vérifie avant le raid."],
+      "alternatives": ["Armasight N-15 (Peacekeeper LL2), plus chères mais tête libre."]
+    },
+    {
+      "titre": "Niv 30-40 · Milieu de wipe (HK 416A5)",
+      "tranche": "30–40", "situation": "PvP sérieux",
+      "idee": "Une des meilleures armes de la boutique, munitions M856A1 à Peacekeeper LL4 et armure classe 5.",
+      "items": [
+        ["Arme", "HK 416A5 5.56x45 assault rifle Default"],
+        ["Munitions", "5.56x45mm M856A1"],
+        ["Armure", "NPP KlASS Korund-VM body armor (Black) Default"],
+        ["Gilet", "Stich Profi Chest Rig MK2 (Assault, A-TACS FG)"],
+        ["Casque", "MTEK FLUX Ballistic helmet (Olive Drab)"],
+        ["Casque audio", "TW EXFIL Peltor ComTac V headset (OD Green)"],
+        ["Sac", "Mystery Ranch 2 Day Assault Pack (Black)"],
+        ["Soin", "Grizzly medical kit"],
+        ["Hémostatique", "CALOK-B hemostatic applicator"],
+        ["Chirurgie", "Surv12 field surgical kit"]
+      ],
+      "conseils": ["Le HK 416A5 se débloque avec la quête « Weapons Circulation » chez Peacekeeper.",
+                   "Les M855A1 / M995 ne sont pas vendues : garde celles trouvées en raid pour les PMC lourds."],
+      "alternatives": ["Desert Tech MDR 5.56 (Peacekeeper LL3)", "AK-74M avec 5.45 BT/7N40 (Prapor LL4)."]
+    },
+    {
+      "titre": "Niv 30-40 · Sniper (M700)",
+      "tranche": "30–40", "situation": "Longue distance (Phare, Littoral, Bois, Rues)",
+      "idee": "Fusil à verrou 7.62x51 précis. Les M80 (Peacekeeper LL4) traversent la classe 4.",
+      "items": [
+        ["Arme", "Remington Model 700 7.62x51 bolt-action sniper rifle Default"],
+        ["Munitions", "7.62x51mm BCP FMJ"],
+        ["Armure", "6B23-1 body armor (EMR) Default"],
+        ["Gilet", "UMTBS 6Sh112 Scout-Sniper chest rig (EMR)"],
+        ["Casque audio", "MSA Sordin Supreme PRO-X/L headset"],
+        ["Soin", "AI-2 medkit"],
+        ["Hémostatique", "CALOK-B hemostatic applicator"]
+      ],
+      "conseils": ["Garde une arme de poing pour le corps à corps.", "Change de position après chaque tir."],
+      "alternatives": ["SV-98 (après The Punisher - Part 2) en 7.62x54R T-46M (Prapor LL3)."]
+    },
+    {
+      "titre": "Niv 40+ · Endgame furtif (AS VAL)",
+      "tranche": "40+", "situation": "PvP haut niveau, Labos, Rues",
+      "idee": "AS VAL silencieuse et automatique, 9x39 SP-6 qui perce la classe 5, armure lourde.",
+      "items": [
+        ["Arme", "AS VAL 9x39 special assault rifle Default"],
+        ["Munitions", "9x39mm SP-6 gs"],
+        ["Porte-plaques", "NPP KlASS Bagariy plate carrier (EMR) Default"],
+        ["Casque", "Team Wendy EXFIL Ballistic Helmet (Coyote Brown)"],
+        ["Casque audio", "TW EXFIL Peltor ComTac VI headset (Coyote Brown)"],
+        ["Sac", "Mystery Ranch 2 Day Assault Pack (Black)"],
+        ["Soin", "Grizzly medical kit"],
+        ["Hémostatique", "CALOK-B hemostatic applicator"],
+        ["Chirurgie", "Surv12 field surgical kit"]
+      ],
+      "conseils": ["Portée efficace courte (≈ 100 m) : joue les intérieurs et les angles.",
+                   "Les 9x39 BP (pén. 54) ne sont pas vendues : garde-les pour les boss."],
+      "alternatives": ["SR-3M (après Perfect Mediator).", "IOTV Gen4 (après Textile - Part 1) pour l'armure."]
+    },
+    {
+      "titre": "Niv 40+ · Endgame longue portée (SA58 / M1A)",
+      "tranche": "40+", "situation": "PvP à moyenne et longue portée",
+      "idee": "Battle rifle 7.62x51 : énorme pénétration avec M80, tue en 2-3 balles au thorax.",
+      "items": [
+        ["Arme", "DS Arms SA58 7.62x51 assault rifle Default"],
+        ["Munitions", "7.62x51mm M80"],
+        ["Armure", "NPP KlASS Korund-VM body armor (Black) Default"],
+        ["Gilet", "Stich Profi Chest Rig MK2 (Assault, A-TACS FG)"],
+        ["Casque", "MTEK FLUX Ballistic helmet (Olive Drab)"],
+        ["Casque audio", "TW EXFIL Peltor ComTac V headset (OD Green)"],
+        ["Soin", "Grizzly medical kit"],
+        ["Chirurgie", "Surv12 field surgical kit"]
+      ],
+      "conseils": ["Tir au coup par coup ou rafales courtes : le recul est fort en automatique."],
+      "alternatives": ["Springfield Armory M1A (Peacekeeper LL3)", "FN SCAR-H (Mechanic/Peacekeeper LL4)."]
+    }
+  ]
+}

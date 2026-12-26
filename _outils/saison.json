@@ -1,0 +1,339 @@
+{
+ "nom": "Saison 2 : UNTAR Control",
+ "debut": "2026-12-26",
+ "fin": "2027-06-30",
+ "page": "Season_2:_UNTAR_Control",
+ "conseils": [
+  [
+   "Solo / duo",
+   [
+    "Sprinter",
+    "Enhanced Secure Container",
+    "Friend's Extract",
+    "No Scav Runs",
+    "No Repairs",
+    "Third Leg",
+    "Polydipsia",
+    "Chronic Fatigue Syndrome"
+   ]
+  ],
+  [
+   "Simple : 2 malus",
+   [
+    "Enhanced Secure Container",
+    "Friend's Extract",
+    "Introvert",
+    "No Scav Runs",
+    "No Repairs"
+   ]
+  ],
+  [
+   "Garder le Scav",
+   [
+    "Enhanced Secure Container",
+    "Friend's Extract",
+    "Introvert",
+    "No Repairs",
+    "Third Leg",
+    "Polydipsia",
+    "Chronic Fatigue Syndrome"
+   ]
+  ]
+ ],
+ "contraires": [
+  [
+   "Introvert",
+   "Extrovert"
+  ],
+  [
+   "Thrombophilia",
+   "Hemophilia"
+  ],
+  [
+   "Thrombophilia",
+   "Coagulopathy"
+  ],
+  [
+   "Hypodipsia",
+   "Polydipsia"
+  ],
+  [
+   "Polyphagia",
+   "Chronic Fatigue Syndrome"
+  ],
+  [
+   "Sturdy Bones",
+   "Osteoporosis"
+  ],
+  [
+   "Lucky",
+   "Unlucky"
+  ],
+  [
+   "Average",
+   "Incompetent"
+  ],
+  [
+   "Average",
+   "Introvert"
+  ],
+  [
+   "Average",
+   "Prodigy"
+  ],
+  [
+   "Incompetent",
+   "Prodigy"
+  ],
+  [
+   "Incompetent",
+   "Introvert"
+  ],
+  [
+   "Enhanced Secure Container",
+   "Kappa Protocol"
+  ],
+  [
+   "Enhanced Secure Container",
+   "Broken Secure Container"
+  ],
+  [
+   "Kappa Protocol",
+   "Broken Secure Container"
+  ]
+ ],
+ "fr": {
+  "Hercules": [
+   "Start with the Strength and Endurance skills at level 20",
+   "Force et Endurance commencent au niveau 20"
+  ],
+  "Thrombophilia": [
+   "Bleeding chance is decreased by 100%",
+   "Plus aucun risque de saignement (-100 %)"
+  ],
+  "Hypodipsia": [
+   "Hydration is consumed 50% slower",
+   "L'hydratation baisse 50 % moins vite"
+  ],
+  "Polyphagia": [
+   "Energy is consumed 45% slower",
+   "L'énergie baisse 45 % moins vite"
+  ],
+  "Sturdy Bones": [
+   "Limb fracture chance is decreased by 50% / Falling from heights deals 30% less damage",
+   "Risque de fracture -50 %, dégâts de chute -30 %"
+  ],
+  "Average": [
+   "All character skills are set to level 30 but cannot be leveled further",
+   "Toutes les compétences au niveau 30, mais bloquées à ce niveau"
+  ],
+  "Kappa Protocol": [
+   "Start with Secure container Kappa",
+   "Commence avec le conteneur sécurisé Kappa"
+  ],
+  "Prodigy": [
+   "Skill progression speed is increased by 20%",
+   "Compétences 20 % plus rapides"
+  ],
+  "Lucky": [
+   "Audentes fortuna iuvat!",
+   "La chance sourit aux audacieux (effet non précisé par le jeu)"
+  ],
+  "Heavyweight": [
+   "Movement speed is reduced by 5% / Maximum carry weight is increased by 30 kg (Overweight threshold increased by 5 kg)",
+   "Vitesse -5 %, poids maximal +30 kg (seuil de surcharge +5 kg)"
+  ],
+  "Tap, Rack, Roll": [
+   "Start with the Troubleshooting skill at level 40 / Malfunction clearing no longer requires inspection",
+   "Compétence de désenrayage au niveau 40, plus besoin d'inspecter l'arme enrayée"
+  ],
+  "Friend's Extract": [
+   "One additional Scav extract is available in every PMC raid (If the location has them)",
+   "Une extraction Scav de plus à chaque raid PMC (si la carte en a)"
+  ],
+  "Introvert": [
+   "Skill progression speed is increased by 30% when playing solo in raids",
+   "Compétences 30 % plus rapides quand tu joues seul"
+  ],
+  "Kleptomaniac": [
+   "Start with the Search skill at level 40 / This skill's progression speed is increased by 100%",
+   "Fouille au niveau 40, et elle progresse deux fois plus vite"
+  ],
+  "Lockpicker": [
+   "Unlock the ability to pick padlocks on doors and containers using a multitool",
+   "Crochète les cadenas des portes et des caisses avec un outil multifonction"
+  ],
+  "Advanced Hideout": [
+   "Start with pre-built Hideout zones: Bitcoin Farm, Gym, Scav Case, and more",
+   "Planque en partie construite : ferme à bitcoins, salle de sport, caisse Scav…"
+  ],
+  "Marathon Runner": [
+   "Arm and leg stamina is consumed 25% slower",
+   "L'endurance des bras et des jambes baisse 25 % moins vite"
+  ],
+  "Safecracker": [
+   "Mechanical keys and keycards have a 40% chance not to lose durability when used",
+   "40 % de chances qu'une clé ou une carte d'accès ne s'use pas"
+  ],
+  "Bushborne": [
+   "Walking in vegetation generates 75% less noise and doesn't inflict movement slowdown",
+   "Végétation : 75 % de bruit en moins et aucun ralentissement"
+  ],
+  "Juice Time": [
+   "Consuming Russian Army Pineapple Juice grants the Painkiller effect for 240 seconds",
+   "Le jus d'ananas de l'armée russe donne un antidouleur de 240 secondes"
+  ],
+  "Sailor's Nostalgia": [
+   "Consuming canned fish grants the Health Regeneration (+1) effect for 600 seconds",
+   "Le poisson en conserve régénère la santé (+1) pendant 600 secondes"
+  ],
+  "Youth": [
+   "Energy is consumed 20% slower / Arm and leg stamina is increased by 25 points",
+   "L'énergie baisse 20 % moins vite, endurance des bras et des jambes +25"
+  ],
+  "Street Tax": [
+   "Once per week, some Scavs pay you a large amount of protection money",
+   "Une fois par semaine, des Scavs te versent une grosse somme"
+  ],
+  "The Tarkov Shooter": [
+   "Start with the Bolt-action Rifles skill at level 51",
+   "Compétence des fusils à verrou au niveau 51"
+  ],
+  "Diet": [
+   "All provisions consume 50% less resource",
+   "Vivres : chaque prise consomme moitié moins"
+  ],
+  "Sprinter": [
+   "Running speed is increased by 15%",
+   "Vitesse de course +15 %"
+  ],
+  "Cold-Blooded": [
+   "Your in-raid body temperature is lower, making you significantly harder to see with thermal optics",
+   "Bien plus difficile à voir dans une lunette thermique"
+  ],
+  "Fast Crafting": [
+   "Start with the Crafting skill at level 40 / This skill's progression speed is increased by 100%",
+   "Fabrication au niveau 40, et elle progresse deux fois plus vite"
+  ],
+  "Peacekeeper's Insurance": [
+   "Peacekeeper provides gear insurance service for Euros",
+   "Peacekeeper assure ton équipement, en euros"
+  ],
+  "Ref's Builders": [
+   "All Hideout modules can only be built with GP coins and Lega Medals (except the Stash, which keeps its standard requirements)",
+   "La planque se construit seulement avec des pièces GP et des médailles Lega (sauf la réserve)"
+  ],
+  "Enhanced Secure Container": [
+   "Start with Secure Container Epsilon X with the ability to retain the FiR status of items inside even after death",
+   "Epsilon X dès le départ ; son contenu reste « trouvé en raid » même si tu meurs"
+  ],
+  "Third Leg": [
+   "Movement speed is decreased by 2% / Buying items at Therapist is 5% cheaper",
+   "Vitesse -2 %, La Toubib 5 % moins chère"
+  ],
+  "Unlucky": [
+   "Your bad luck can sometimes have dire consequences",
+   "Ta malchance peut coûter cher (effet non précisé par le jeu)"
+  ],
+  "Coagulopathy": [
+   "Any bleeding immediately becomes a Heavy Bleeding",
+   "Tout saignement devient aussitôt un saignement grave"
+  ],
+  "Three-Fingered": [
+   "15% chance of dropping a magazine when reloading",
+   "15 % de chances de lâcher le chargeur en rechargeant"
+  ],
+  "Shaky Aim": [
+   "Aiming for more than 3 seconds causes hand tremors, pain, and tunnel vision",
+   "Viser plus de 3 secondes provoque tremblements, douleur et vision en tunnel"
+  ],
+  "Extrovert": [
+   "Skill progression speed is decreased by 30% when playing solo in raids",
+   "Compétences 30 % plus lentes quand tu joues seul"
+  ],
+  "Schizo": [
+   "Your character occasionally hears phantom sounds",
+   "Ton personnage entend parfois des sons qui n'existent pas"
+  ],
+  "Loose Tongue": [
+   "Your character occasionally does a voice line after performing any action",
+   "Ton personnage parle parfois tout haut après une action"
+  ],
+  "No Scav Runs": [
+   "Unable to play as a Scav",
+   "Impossible de jouer en Scav"
+  ],
+  "No Repairs": [
+   "Items cannot be repaired through traders",
+   "Pas de réparation chez les marchands"
+  ],
+  "Deadline": [
+   "You must reach any ending within 30 days. Failure to meet the deadline results in a wipe for the seasonal character",
+   "Une fin à atteindre en 30 jours, sinon le personnage est effacé"
+  ],
+  "Zero to Hero": [
+   "Start with a completely empty character, no bonus items",
+   "Personnage de départ vide, sans aucun bonus"
+  ],
+  "Hemophilia": [
+   "Bleeding chance is increased by 70%",
+   "Risque de saignement +70 %"
+  ],
+  "Osteoporosis": [
+   "Limb fracture chance is increased by 50% / Falling from heights deals 50% more damage",
+   "Risque de fracture +50 %, dégâts de chute +50 %"
+  ],
+  "Exhaustion": [
+   "Arm and leg stamina is reduced by 20 points",
+   "Endurance des bras et des jambes -20"
+  ],
+  "Well That Hurt!": [
+   "All medkit uses consume 33% more resource",
+   "Chaque soin consomme 33 % de plus"
+  ],
+  "Incompetent": [
+   "Skill progression speed is decreased by 100%",
+   "Compétences 100 % plus lentes"
+  ],
+  "Polydipsia": [
+   "Hydration is consumed 25% faster",
+   "L'hydratation baisse 25 % plus vite"
+  ],
+  "Chronic Fatigue Syndrome": [
+   "Energy is consumed 20% faster",
+   "L'énergie baisse 20 % plus vite"
+  ],
+  "Personality Vacuum": [
+   "Charisma skill cannot be increased / All trader items and services cost 50% more",
+   "Charisme bloqué, objets et services des marchands 50 % plus chers"
+  ],
+  "Dr. Jekyll": [
+   "After gaining the Fresh Wound status, it cannot be removed until the end of the raid",
+   "Une blessure fraîche reste jusqu'à la fin du raid"
+  ],
+  "Allergic": [
+   "Become allergic to 4 random items from the Provisions or Medication category",
+   "Allergique à 4 vivres ou médicaments tirés au hasard"
+  ],
+  "Broken Secure Container": [
+   "Secure container can only be filled with cash, keys, dogtags, stimulants, special equipment, certain containers, and Battle Pass documents",
+   "Conteneur sécurisé limité : argent, clés, plaques, stimulants, équipement spécial, certaines boîtes, documents du Battle Pass"
+  ],
+  "No Flea Market": [
+   "Trading with players on the Flea Market is disabled",
+   "Pas de marché aux puces"
+  ],
+  "No Love from Fence": [
+   "Start with Fence reputation at -7.0",
+   "Réputation Fence de départ à -7"
+  ]
+ },
+ "regles": [
+  "Pas d'assurance.",
+  "Pénurie de vivres, de soins, de grands sacs et d'explosifs.",
+  "Soldats de l'UNTAR dans tout Tarkov, hostiles à ceux qui enfreignent leurs règles.",
+  "Marché aux puces fermé jusqu'à une nouvelle quête, puis peu de limites de vente.",
+  "Accès aux extractions limité, et délai entre deux raids Scav bien plus long au début de la saison.",
+  "Compétences 25 % plus rapides."
+ ]
+}

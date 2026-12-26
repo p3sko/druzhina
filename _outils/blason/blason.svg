@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- Druzhina's own crest, drawn for the project (MIT): two axes, a pointed helmet, a braided beard -->
+<path d="M256 14 L446 62 V262 C446 380 362 456 256 500 C150 456 66 380 66 262 V62 Z" fill="#1b1f14" stroke="#c3d285" stroke-width="14" stroke-linejoin="round"/>
+<path d="M256 42 L420 84 V262 C420 364 348 430 256 470 C164 430 92 364 92 262 V84 Z" fill="#2b3120" stroke="#6f7c45" stroke-width="4"/>
+<g id="axe"><path d="M136 398 L362 116" stroke="#8a6a3f" stroke-width="15" stroke-linecap="round"/>
+<path d="M326 132 L372 170 C394 160 410 136 406 104 C378 92 346 102 326 132 Z" fill="#d7dccb" stroke="#1b1f14" stroke-width="6" stroke-linejoin="round"/></g>
+<use href="#axe" transform="translate(512 0) scale(-1 1)"/>
+<path d="M182 262 C182 350 214 404 256 440 C298 404 330 350 330 262 Z" fill="#a8733a" stroke="#1b1f14" stroke-width="7" stroke-linejoin="round"/>
+<path d="M256 330 V430 M228 322 C228 360 236 386 248 408 M284 322 C284 360 276 386 264 408" fill="none" stroke="#5d3c1b" stroke-width="7" stroke-linecap="round"/>
+<path d="M236 372 H276 M240 390 H272" stroke="#c3d285" stroke-width="7" stroke-linecap="round"/>
+<path d="M186 226 H326 V276 C306 296 282 300 256 300 C230 300 206 296 186 276 Z" fill="#d9ac84" stroke="#1b1f14" stroke-width="7"/>
+<path d="M206 252 L238 260 M306 252 L274 260" stroke="#1b1f14" stroke-width="10" stroke-linecap="round"/>
+<path d="M200 300 C222 282 244 288 256 300 C268 288 290 282 312 300 C292 318 270 318 256 308 C242 318 220 318 200 300 Z" fill="#8a5b2a" stroke="#1b1f14" stroke-width="5"/>
+<path d="M256 74 C264 112 332 142 338 232 H174 C180 142 248 112 256 74 Z" fill="#aab596" stroke="#1b1f14" stroke-width="8" stroke-linejoin="round"/>
+<path d="M256 104 V214 M218 146 C206 170 202 192 202 214 M294 146 C306 170 310 192 310 214" fill="none" stroke="#66714a" stroke-width="6"/>
+<path d="M168 212 H344 V238 H270 V286 L256 296 L242 286 V238 H168 Z" fill="#c3d285" stroke="#1b1f14" stroke-width="7" stroke-linejoin="round"/>
+<path d="M186 225 l9 -7 9 7 -9 7z M214 225 l9 -7 9 7 -9 7z M280 225 l9 -7 9 7 -9 7z M308 225 l9 -7 9 7 -9 7z" fill="#1b1f14"/>
+</svg>
