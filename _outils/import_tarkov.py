@@ -1756,6 +1756,16 @@ def boss_chances(d, prefix):
     return out
 
 
+def season_prices(sold, euro_offers):
+    """{item id: roubles} of the season's market, {} while it is closed. The source shows a few lone offers before it opens,
+    so it counts as open once hundreds of items have several; its prices are in euros, the season's only currency."""
+    price = {i: p for i, x in sold.items() if (p := x.get("avg24hPrice") or x.get("lastLowPrice"))}
+    if sum((sold[i].get("lastOfferCount") or 0) > 1 for i in price) < 300:  # unpriced items keep an old offer count
+        return {}
+    rate = min((o["priceRUB"] for o in euro_offers or [] if o.get("currency") == "RUB"), default=0)
+    return {i: round(p * rate) for i, p in price.items()} if rate else {}
+
+
 def season_of(d):
     """What the seasonal mode changes: {quests: absent ids, bosses: {map: {name: %}}, unsold: item ids, prices: {id: roubles}, barters: list | None}.
     Its trader prices are left out: the source gives them divided by 100 or 1000 while buy-back prices stay whole."""
@@ -1764,7 +1774,7 @@ def season_of(d):
     sold = (items or {}).get("items", {})
     return {"quests": set(d.tasks) - set(tasks["tasks"]) if tasks else set(), "bosses": boss_chances(d, "pvp-season"),
             "unsold": {i for i, x in sold.items() if not x.get("buyFromTrader")},
-            "prices": {i: x.get("avg24hPrice") or x.get("lastLowPrice") for i, x in sold.items()}, "barters": barters}
+            "prices": season_prices(sold, (d.items.get("569668774bdc2da2298b4568") or {}).get("buyFromTrader")), "barters": barters}
 
 
 def barter_key(b):
@@ -2012,6 +2022,10 @@ def self_test():
     assert armor_class(47) == 4 and armor_class(75) == 6 and armor_class(None) == 0
     assert safe('M855A1 5.56x45: "x"') == "M855A1 5.56x45- -x-"
     assert frontmatter({"a": "x: y", "b": [], "c": True}) == '---\na: "x: y"\nc: true\n---\n'
+    offer = [{"currency": "USD", "priceRUB": 9}, {"currency": "RUB", "priceRUB": 184}]
+    lone, many = ({str(i): {"avg24hPrice": 10, "lastOfferCount": n} for i in range(400)} for n in (1, 5))
+    lone.update({f"x{i}": {"lastOfferCount": 5} for i in range(400)})
+    assert season_prices(lone, offer) == {} and season_prices(many, offer)["0"] == 1840 and season_prices(many, []) == {}
     assert bracket(1) == "1–5" and bracket(45) == "41+"
     w = Writer.__new__(Writer)
     w.old, w.new, w.images = {}, {}, {}
