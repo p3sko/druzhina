@@ -8,14 +8,15 @@
    [
     "Dans tous les modes (PvE compris)",
     [
-     "Nouveau lieu, End of the Line : un grand bunker soviétique sur plusieurs étages, relié à la base militaire. Ni plan ni extractions connus pour l'instant.",
-     "Pour y entrer : la suite de quêtes The Guiding Hand, chez Jaeger. Il faut avoir contacté la garnison du port par l'interphone (chapitre Excursion, « Tour » en anglais) et la fidélité 2 de Jaeger.",
+     "Nouveau lieu, End of the Line : un grand bunker soviétique sur plusieurs étages, sous la montagne de Bois. 40 minutes, 4 à 8 joueurs.",
+     "Pour y entrer : la suite de quêtes La main qui guide, chez Jaeger. Il faut avoir contacté la garnison du port par l'interphone (chapitre Excursion, « Tour » en anglais) et la fidélité 2 de Jaeger.",
      "Nouveau boss, Povodyr, et ses Followers : étages supérieurs du bunker. Lui se déplace sans bruit, eux tirent à couvert.",
      "Peacekeeper commerce maintenant en euros. Prix de rachat, offres et trocs de tous les marchands revus.",
-     "Navigateur GPS (chez Ragman) : direction et distance de la sortie, des arrêts du BTR et de certains points de quête. Brouillé par endroits.",
+     "Navigateur GPS : direction et distance de la sortie, des arrêts du BTR et de certains points de quête. Brouillé par endroits. Chez Ragman dès la fidélité 1, 125 100 roubles, en emplacement spécial.",
      "Battle Pass saison 2 commun aux trois modes ; celui de la saison 1 reste accessible en archive.",
      "Groupes limités à 4 joueurs. Munitions 5,7 x 28 mm rééquilibrées.",
-     "La figurine Wedge est acceptée pour New Beginning (prestiges 1 à 4). La caisse Streamer passe à 8 x 16 cases."
+     "La figurine Wedge est acceptée pour New Beginning (prestiges 1 à 4). La caisse Streamer passe à 8 x 16 cases.",
+     "Corrections utiles : le tremblement de visée et la hauteur de saut ne dépendent plus des images par seconde ; écran noir après un raid ; blocages en rechargeant avec un inventaire plein ; chez Lightkeeper on ne reste plus coincé."
     ]
    ],
    [
@@ -27,6 +28,15 @@
     ]
    ],
    [
+    "PvE : ce qui change, ce qui ne change pas",
+    [
+     "Présents : End of the Line et ses quêtes, Povodyr, Battle Pass, Peacekeeper en euros, GPS, nouvelles armes.",
+     "Absents : soldats et caisses de l'UNTAR, quêtes UNTAR, sorties modifiées, assurance coupée, marché fermé. Tes sorties habituelles restent valables. Les développeurs parlent d'une arrivée en PvE après la saison, sans date.",
+     "Corrigé : les compétences progressent de nouveau en raid local après un passage à la planque ; les PMC de haut niveau ont de nouveau leurs lunettes ; un scav joueur ne peut plus entrer au Labo.",
+     "Au Labo, les bots tirent maintenant à travers les vitres."
+    ]
+   ],
+   [
     "Saison (PvP) seulement",
     [
      "Soldats de l'UNTAR sur les cartes : neutres au départ, hostiles pour tout le raid si tu les touches, ignores un avertissement, entres dans une zone scellée ou ouvres leurs caisses.",
@@ -35,6 +45,87 @@
      "Pas d'assurance, soins, vivres, grands sacs et explosifs rares, marché aux puces en euros après une quête de Peacekeeper.",
      "23 nouveaux modificateurs personnels."
     ]
+   ],
+   [
+    "Relevé par les joueurs : End of the Line",
+    [
+     "Entrée : deux portes de bunker dans la montagne de Bois, quête L'invitation active. La carte des tunnels, trouvée dans le bunker, permet ensuite de choisir le lieu directement.",
+     "Sortie sûre : le transit vers Bois, tout en haut (panneau rouge « 01 »), ouvert après 1 min. Tu arrives dans un raid en cours et il faut encore en sortir.",
+     "Sortie Flooded Basement : vider l'eau depuis la salle de contrôle de la gare, et venir sans sac à dos.",
+     "Sortie Povodyr's Path : avec la carte prise sur Povodyr, à usage unique.",
+     "Objets assurés perdus dans le bunker : ils ne reviennent pas.",
+     "Povodyr : quartiers aux murs verts, cage d'escalier « 03 ». Un sifflement annonce qu'il est proche. Ses silhouettes qui partent en braises ne comptent pas comme des éliminations."
+    ]
+   ],
+   [
+    "Relevé par les joueurs : UNTAR et sorties (saison)",
+    [
+     "La radio UNTAR s'achète chez Peacekeeper (91 euros) après avoir accepté la première quête, La paix commence par moi. Elle se met en emplacement spécial.",
+     "Sans radio, chaque tué te rend hostile. Avec elle, la vérification dure environ 30 secondes : reste loin des soldats pendant ce temps.",
+     "Marche, arme baissée, et recule au premier avertissement. Courir, viser ou rester près d'un poste en déclenche un.",
+     "GPS exigé pour sortir au Parc à remorques (Douanes) et à la Périphérie (Bois).",
+     "Sorties en solo : Railroad to Reserve (Douanes) et Roadside Pipeline (Échangeur, sans sac à dos).",
+     "Sorties liées à une compétence : Tunnel (Littoral, Intellect 7), Escaliers Nakatani (Point zéro, Endurance 5).",
+     "Les postes de l'UNTAR servent de sortie tant que tu n'es pas hostile. Leurs véhicules coûtent de 100 à 200 euros. La liste complète est dans la page de chaque carte, en mode Saison."
+    ]
+   ],
+   [
+    "Marché aux puces (saison)",
+    [
+     "Fermé au 27/12. Il ouvre pour tout le monde quand la communauté aura livré 8 millions de litres de carburant à Peacekeeper : jerricans pleins, en plastique (5 L) ou en métal (3 L).",
+     "À l'ouverture : tout en euros, sans limite de niveau par objet, mais peu d'offres par joueur, des annonces courtes et des frais plus hauts. Plus de carburant livré améliore ces conditions.",
+     "Le marché du PvE et du PvP permanent : aucun changement annoncé."
+    ]
+   ],
+   [
+    "Ajustements depuis la sortie",
+    [
+     "27/12 : plus de scavs et moins de soldats de l'UNTAR en saison. Les règles d'hostilité de l'UNTAR seront revues, sans date.",
+     "27/12 : Twitch Drops de fin d'année jusqu'au 05/01."
+    ]
+   ],
+   [
+    "Pas encore confirmé",
+    [
+     "Durée exacte de l'attente entre deux raids Scav en saison : personne ne l'a publiée.",
+     "Conditions de quelques sorties de Phare et de Rues : les joueurs eux-mêmes les disent moins sûres.",
+     "Vie de Povodyr, et moment où le marché de la saison ouvrira."
+    ]
+   ]
+  ],
+  "releve": "2026-12-27",
+  "sources": [
+   [
+    "Notes complètes",
+    "https://telegra.ph/Patch-1400-12-26-2"
+   ],
+   [
+    "Annonces des développeurs",
+    "https://t.me/s/escapefromtarkovEN"
+   ],
+   [
+    "Compteur de carburant",
+    "https://www.escapefromtarkov.com/counter/untar-control"
+   ],
+   [
+    "Wiki : End of the Line",
+    "https://escapefromtarkov.fandom.com/wiki/End_of_the_Line"
+   ],
+   [
+    "Wiki : saison 2",
+    "https://escapefromtarkov.fandom.com/wiki/Season_2:_UNTAR_Control"
+   ],
+   [
+    "Outputlag : sorties",
+    "https://outputlag.com/guides/tarkov-season-2-extracts-gps/"
+   ],
+   [
+    "Outputlag : radio",
+    "https://outputlag.com/guides/tarkov-untar-radio/"
+   ],
+   [
+    "Cixgaming : règles UNTAR",
+    "https://cixgaming.com/articles/tarkov-untar-rules-radio/"
    ]
   ]
  }

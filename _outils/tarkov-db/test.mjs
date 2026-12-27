@@ -1,7 +1,7 @@
 // node _outils/tarkov-db/test.mjs  — checks the pure logic of the plugin, plus the real db.json shape
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { setLoyalty, inMode, seasonMarkers, bossChances, mergeStatus, available, questStatus, itemsToFind, score, floorBase, floorOf, scavOk, setLevel, exitParts, pvpHelp, un, spaceGain, headsets } from "./src/logic.js";
+import { setLoyalty, inMode, modeExits, seasonMarkers, bossChances, mergeStatus, available, questStatus, itemsToFind, score, floorBase, floorOf, scavOk, setLevel, exitParts, pvpHelp, un, spaceGain, headsets } from "./src/logic.js";
 
 // manual beats an older log event, a newer log event beats manual, manual null = not started
 const logs = { pve: { a: ["en cours", 100], b: ["en cours", 300] } };
@@ -15,6 +15,11 @@ assert.equal(exitParts("ZB-013 (activer : levier (sous-sol))").name, "ZB-013");
 assert.deepEqual(exitParts("D-2 (activer : courant du bunker)"), { name: "D-2", free: false, cond: "activer : courant du bunker" });
 assert.deepEqual(exitParts("Bouche d'égout (sans sac à dos)"), { name: "Bouche d'égout", free: false, cond: "sans sac à dos" });
 assert.equal(exitParts("Trou (à vérifier : le wiki)").free, false);
+for (const c of ["GPS en emplacement spécial", "solo, sans sac à dos", "neutre avec l'UNTAR", "niveau 7 d'Intellect", "payant 150 € ; neutre avec l'UNTAR"]) assert.deepEqual(exitParts(`UN Dorms V-Ex (${c})`), { name: "UN Dorms V-Ex", free: false, cond: c });
+{ // exits per mode: the season's own ones stay out of PvE and PvP, its conditions replace the usual text
+  const d = { markers: [{ k: "ex_pmc", t: "A ✓", ts: "A (GPS)" }, { k: "ex_pmc", t: "B", s: 1 }, { k: "ex_pmc", t: "C", s: 0 }] }, on = (s) => modeExits(d, s).markers.map((m) => m.t);
+  assert.deepEqual(on(false), ["A ✓", "C"]); assert.deepEqual(on(true), ["A (GPS)", "B"]); }
+assert.ok(inMode({ mode: "pvp", so: 1 }, "saison") && !inMode({ mode: "pvp", so: 1 }, "pvp") && !inMode({ mode: "both", ns: 1 }, "saison"));
 assert.deepEqual(exitParts("Go Kart ✓ toujours ouverte"), { name: "Go Kart", free: true, cond: "" });
 assert.equal(exitParts("Transit → Le labo (Dark)").name, "Transit → Le labo (Dark)");
 assert.deepEqual(st.pve.a, ["terminée", 200]);

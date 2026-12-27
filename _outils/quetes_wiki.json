@@ -56,5 +56,546 @@
     "customs"
    ]
   ]
+ },
+ {
+  "id": "wiki-christmas-dinner-2026",
+  "en": "Christmas Dinner",
+  "fr": "Dîner de Noël",
+  "trader": "54cb50c76803fa8b248b4571",
+  "ll": 1,
+  "lvl": 1,
+  "xp": 10000,
+  "roubles": 0,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/Christmas_Dinner_(2026)",
+  "obj": [
+   [
+    "Hand over 5 found in raid items: Jar of DevilDog mayo",
+    "Livrez 5 pots de mayonnaise DevilDog trouvés en raid",
+    {
+     "item": "5bc9b156d4351e00367fbce9",
+     "n": 5
+    }
+   ],
+   [
+    "Hand over the found in raid item: Bottle of Tarkovskaya vodka",
+    "Livrez la bouteille de vodka Tarkovskaya trouvée en raid",
+    {
+     "item": "5d40407c86f774318526545a",
+     "n": 1
+    }
+   ],
+   [
+    "Hand over the found in raid item: Bottle of Dan Jackiel whiskey",
+    "Livrez la bouteille de whisky Dan Jackiel trouvée en raid",
+    {
+     "item": "5d403f9186f7743cac3f229b",
+     "n": 1
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wiki-the-guiding-hand-the-mark",
+  "en": "The Guiding Hand - The Mark",
+  "fr": "La main qui guide - La marque",
+  "trader": "5c0647fdd443bc2504c2d371",
+  "ll": 2,
+  "lvl": 9,
+  "map": "reserve",
+  "apres": [
+   "wiki-the-guiding-hand-trails"
+  ],
+  "xp": 28000,
+  "roubles": 275000,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_The_Mark",
+  "obj": [
+   [
+    "Stash a Killer's knife at the sandbags near the Mountain Pass exit on Lighthouse",
+    "Cacher un Couteau de tueur aux sacs de sable, près de la sortie Le col (Phare). Troc chez Jaeger : une baïonnette 6Kh5 + 2 plaques de PMC niveau 15 ou plus",
+    "lighthouse"
+   ],
+   [
+    "Stash a Killer's knife at the red sand container near the Cliff Descent exit on Reserve",
+    "Cacher un Couteau de tueur au bac à sable rouge, près de la sortie Falaise (Base militaire)",
+    "reserve"
+   ],
+   [
+    "Stash a Killer's knife at the spruce tree next to the Climber's Trail exit on Shoreline",
+    "Cacher un Couteau de tueur à l'épicéa, près de la sortie Parcours d'escalade (Littoral)",
+    "shoreline"
+   ]
+  ]
+ },
+ {
+  "id": "wiki-the-guiding-hand-blind-ones",
+  "en": "The Guiding Hand - Blind Ones",
+  "fr": "La main qui guide - Les aveugles",
+  "trader": "5c0647fdd443bc2504c2d371",
+  "ll": 2,
+  "lvl": 9,
+  "map": "woods",
+  "apres": [
+   "wiki-the-guiding-hand-trails"
+  ],
+  "xp": 28000,
+  "roubles": 275000,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Blind_Ones",
+  "obj": [
+   [
+    "Eliminate 2 PMC operatives without dying on Woods, Lighthouse, or Reserve",
+    "Éliminer 2 PMC sans mourir sur Bois, Phare ou Base militaire",
+    {
+     "type": "shoot",
+     "count": 2,
+     "shotType": "kill",
+     "targetNames": [
+      "AnyPmc"
+     ],
+     "timeFromHour": 0,
+     "timeUntilHour": 0,
+     "maps": [
+      "woods",
+      "lighthouse",
+      "reserve"
+     ]
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wiki-the-guiding-hand-master-of-the-dark",
+  "en": "The Guiding Hand - Master of The Dark",
+  "fr": "La main qui guide - Maître de l'obscurité",
+  "trader": "5c0647fdd443bc2504c2d371",
+  "ll": 2,
+  "lvl": 9,
+  "map": "woods",
+  "apres": [
+   "wiki-the-guiding-hand-trails"
+  ],
+  "xp": 28000,
+  "roubles": 275000,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Master_of_The_Dark",
+  "obj": [
+   [
+    "Eliminate 3 any target during 22:00 to 06:00 on Woods",
+    "Éliminer 3 cibles entre 22 h et 6 h sur Bois (les scavs comptent)",
+    {
+     "type": "shoot",
+     "count": 3,
+     "shotType": "kill",
+     "targetNames": [
+      "Any"
+     ],
+     "timeFromHour": 22,
+     "timeUntilHour": 6,
+     "maps": [
+      "woods"
+     ]
+    }
+   ],
+   [
+    "Eliminate 3 any target during 22:00 to 06:00 on Interchange",
+    "Éliminer 3 cibles entre 22 h et 6 h sur Échangeur (les scavs comptent)",
+    {
+     "type": "shoot",
+     "count": 3,
+     "shotType": "kill",
+     "targetNames": [
+      "Any"
+     ],
+     "timeFromHour": 22,
+     "timeUntilHour": 6,
+     "maps": [
+      "interchange"
+     ]
+    }
+   ],
+   [
+    "Eliminate 3 any target during 22:00 to 06:00 on Lighthouse",
+    "Éliminer 3 cibles entre 22 h et 6 h sur Phare (les scavs comptent)",
+    {
+     "type": "shoot",
+     "count": 3,
+     "shotType": "kill",
+     "targetNames": [
+      "Any"
+     ],
+     "timeFromHour": 22,
+     "timeUntilHour": 6,
+     "maps": [
+      "lighthouse"
+     ]
+    }
+   ],
+   [
+    "Eliminate 3 any target during 22:00 to 06:00 on Customs",
+    "Éliminer 3 cibles entre 22 h et 6 h sur Douanes (les scavs comptent)",
+    {
+     "type": "shoot",
+     "count": 3,
+     "shotType": "kill",
+     "targetNames": [
+      "Any"
+     ],
+     "timeFromHour": 22,
+     "timeUntilHour": 6,
+     "maps": [
+      "customs"
+     ]
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wiki-the-guiding-hand-in-beasts-skin",
+  "en": "The Guiding Hand - In Beast's Skin",
+  "fr": "La main qui guide - Dans la peau de la bête",
+  "trader": "5c0647fdd443bc2504c2d371",
+  "ll": 2,
+  "lvl": 9,
+  "map": "woods",
+  "apres": [
+   "wiki-the-guiding-hand-trails"
+  ],
+  "xp": 0,
+  "roubles": 0,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_In_Beast%27s_Skin",
+  "obj": [
+   [
+    "Complete all three Povodyr's trials",
+    "Terminer les trois épreuves de Povodyr : La marque, Les aveugles et Maître de l'obscurité",
+    {
+     "type": "other",
+     "maps": []
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wiki-the-guiding-hand-invitation",
+  "en": "The Guiding Hand - Invitation",
+  "fr": "La main qui guide - L'invitation",
+  "trader": "5c0647fdd443bc2504c2d371",
+  "ll": 2,
+  "lvl": 9,
+  "map": "woods",
+  "apres": [
+   "wiki-the-guiding-hand-in-beasts-skin"
+  ],
+  "xp": 65000,
+  "roubles": 400000,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Invitation",
+  "obj": [
+   [
+    "Use the transit from Woods to End of the Line",
+    "Prendre le transit de Bois vers End of the Line : deux portes de bunker dans la montagne",
+    "woods"
+   ],
+   [
+    "Follow the symbols and find Boris",
+    "Suivre les symboles et trouver Boris : salle à côté du hall ferroviaire, porte en acier aux silhouettes blanches",
+    {
+     "type": "visit",
+     "zones": [],
+     "maps": [
+      "end-of-the-line"
+     ]
+    }
+   ],
+   [
+    "Find Boris's last message",
+    "Trouver le dernier message de Boris : même salle, sur une palette",
+    {
+     "type": "visit",
+     "zones": [],
+     "maps": [
+      "end-of-the-line"
+     ]
+    }
+   ],
+   [
+    "Locate and obtain the Rostekhnadzor report on the facility beneath the mountain",
+    "Récupérer le rapport Rostekhnadzor : salle de contrôle de la gare, au sol",
+    {
+     "type": "visit",
+     "zones": [],
+     "maps": [
+      "end-of-the-line"
+     ]
+    }
+   ],
+   [
+    "Hand over the report",
+    "Remettre le rapport",
+    {
+     "type": "other",
+     "maps": []
+    }
+   ],
+   [
+    "Locate and obtain the internal TerraGroup data on the facility",
+    "Récupérer les données internes de TerraGroup : en haut d'une armoire métallique, près de la porte de la salle de contrôle",
+    {
+     "type": "visit",
+     "zones": [],
+     "maps": [
+      "end-of-the-line"
+     ]
+    }
+   ],
+   [
+    "Hand over the data",
+    "Remettre les données",
+    {
+     "type": "other",
+     "maps": []
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wiki-junction-station",
+  "en": "Junction Station",
+  "fr": "Gare de jonction",
+  "trader": "5ac3b934156ae10c4430e83c",
+  "ll": 1,
+  "lvl": 9,
+  "map": "end-of-the-line",
+  "apres": [
+   "wiki-the-guiding-hand-invitation"
+  ],
+  "xp": 28000,
+  "roubles": 275000,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/Junction_Station",
+  "obj": [
+   [
+    "Find the item in raid: NODE-3 logistics hub invoices",
+    "Trouver en raid les factures du centre logistique NODE-3",
+    {
+     "type": "visit",
+     "zones": [],
+     "maps": [
+      "end-of-the-line"
+     ]
+    }
+   ],
+   [
+    "Hand over the found items",
+    "Remettre les factures",
+    {
+     "type": "other",
+     "maps": []
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wiki-peace-begins-with-me",
+  "en": "Peace Begins with Me",
+  "fr": "La paix commence par moi",
+  "trader": "5935c25fb3acc3127c3d8cd9",
+  "ll": 1,
+  "lvl": 1,
+  "saison": true,
+  "apres": [],
+  "xp": 8000,
+  "roubles": 0,
+  "euros": 150,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/Peace_Begins_with_Me",
+  "obj": [
+   [
+    "Eliminate 5 Scavs on Ground Zero, Interchange, Streets of Tarkov, Customs, Woods, Shoreline or Lighthouse",
+    "Éliminer 5 scavs sur Point zéro, Échangeur, Rues, Douanes, Bois, Littoral ou Phare (Usine et Base militaire ne comptent pas)",
+    {
+     "type": "shoot",
+     "count": 5,
+     "shotType": "kill",
+     "targetNames": [
+      "Savage"
+     ],
+     "timeFromHour": 0,
+     "timeUntilHour": 0,
+     "maps": [
+      "ground-zero",
+      "interchange",
+      "streets-of-tarkov",
+      "customs",
+      "woods",
+      "shoreline",
+      "lighthouse"
+     ]
+    }
+   ],
+   [
+    "Do not attack UNTAR officers",
+    "Ne pas attaquer les soldats de l'UNTAR (sinon la quête échoue et recommence)",
+    {
+     "type": "other",
+     "maps": []
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wiki-lay-the-cable",
+  "en": "Lay the Cable",
+  "fr": "Tirer le câble",
+  "trader": "5935c25fb3acc3127c3d8cd9",
+  "ll": 1,
+  "lvl": 1,
+  "saison": true,
+  "apres": [
+   "wiki-peace-begins-with-me"
+  ],
+  "xp": 13000,
+  "roubles": 0,
+  "euros": 750,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/Lay_the_Cable",
+  "obj": [
+   [
+    "Stash any Electronics or Energy Elements item at the tables near the Ural truck at the Customs transit on Interchange",
+    "Cacher un objet Électronique ou Énergie aux tables près du camion Oural, au transit vers Douanes (Échangeur)",
+    "interchange"
+   ],
+   [
+    "Stash any Electronics or Energy Elements item in the storage area of the UNTAR camp south of ULTRA mall on Interchange",
+    "Cacher un objet Électronique ou Énergie dans le stockage du camp UNTAR, angle sud-est d'Oli (Échangeur)",
+    "interchange"
+   ],
+   [
+    "Stash any Electronics or Energy Elements item at the UN Checkpoint extract on Customs",
+    "Cacher un objet Électronique ou Énergie dans la cabane de la sortie UN Checkpoint, l'ancien Carrefour (Douanes)",
+    "customs"
+   ],
+   [
+    "Stash any Electronics or Energy Elements item in the shack at the UNTAR observation post above new gas station on Customs",
+    "Cacher un objet Électronique ou Énergie dans la cabane du poste d'observation UNTAR, sur la colline au sud-ouest de la nouvelle station-service (Douanes)",
+    "customs"
+   ],
+   [
+    "Do not attack UNTAR officers",
+    "Ne pas attaquer les soldats de l'UNTAR (sinon la quête échoue et recommence)",
+    {
+     "type": "other",
+     "maps": []
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wiki-rerouting",
+  "en": "Rerouting...",
+  "fr": "Changement d'itinéraire...",
+  "trader": "5935c25fb3acc3127c3d8cd9",
+  "ll": 1,
+  "lvl": 1,
+  "saison": true,
+  "apres": [
+   "wiki-lay-the-cable"
+  ],
+  "xp": 14000,
+  "roubles": 0,
+  "euros": 1050,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/Rerouting...",
+  "obj": [
+   [
+    "Locate and obtain the UNTAR mobile unit's intelligence reports on Woods",
+    "Récupérer les rapports de l'unité mobile de l'UNTAR (Bois) : autour des deux 4x4 blancs, près du bunker scav à la tour radio",
+    "woods"
+   ],
+   [
+    "Hand over the item",
+    "Remettre les rapports",
+    {
+     "type": "other",
+     "maps": []
+    }
+   ],
+   [
+    "Eliminate any 10 targets on Woods",
+    "Éliminer 10 cibles sur Bois",
+    {
+     "type": "shoot",
+     "count": 10,
+     "shotType": "kill",
+     "targetNames": [
+      "Any"
+     ],
+     "timeFromHour": 0,
+     "timeUntilHour": 0,
+     "maps": [
+      "woods"
+     ]
+    }
+   ],
+   [
+    "Do not attack UNTAR officers",
+    "Ne pas attaquer les soldats de l'UNTAR (sinon la quête échoue et recommence)",
+    {
+     "type": "other",
+     "maps": []
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wiki-decapitate-the-hydra",
+  "en": "Decapitate the Hydra",
+  "fr": "Décapiter l'hydre",
+  "trader": "5935c25fb3acc3127c3d8cd9",
+  "ll": 1,
+  "lvl": 1,
+  "saison": true,
+  "apres": [
+   "wiki-rerouting"
+  ],
+  "xp": 35000,
+  "roubles": 0,
+  "euros": 0,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/Decapitate_the_Hydra",
+  "obj": [
+   [
+    "Locate and Neutralize any 3 Bosses",
+    "Trouver et neutraliser 3 boss, au choix",
+    {
+     "type": "other",
+     "maps": []
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wiki-in-and-out-untar",
+  "en": "In and Out (UNTAR Control)",
+  "fr": "Aller-retour (UNTAR Control)",
+  "trader": "5935c25fb3acc3127c3d8cd9",
+  "ll": 1,
+  "lvl": 1,
+  "saison": true,
+  "apres": [
+   "wiki-rerouting"
+  ],
+  "xp": 35000,
+  "roubles": 0,
+  "euros": 0,
+  "wiki": "https://escapefromtarkov.fandom.com/wiki/In_and_Out_(UNTAR_Control)",
+  "obj": [
+   [
+    "Stash an RB-PSP1 key or RB-PSP2 key in the lockers between the PSP Warehouse on Reserve",
+    "Cacher une clé RB-PSP1 ou RB-PSP2 dans les casiers entre les entrepôts PSP (Base militaire)",
+    "reserve"
+   ],
+   [
+    "Stash an RB-PSV1 key or RB-PSV2 key in the yellow forklift near the PSV2 Warehouse on Reserve",
+    "Cacher une clé RB-PSV1 ou RB-PSV2 dans le chariot élévateur jaune, près de l'entrepôt PSV2 (Base militaire)",
+    "reserve"
+   ],
+   [
+    "Survive and extract from Reserve through the Exit to Woods",
+    "Survivre et quitter Base militaire vers Bois. Le wiki parle de la sortie « Exit to Woods », un guide du transit vers Bois : vérifie dans la tâche",
+    "reserve"
+   ]
+  ]
  }
 ]

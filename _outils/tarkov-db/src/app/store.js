@@ -1,5 +1,5 @@
 // Data of the app: catalogue + statuses + my profile files, served by _outils/serveur_app.py. Polls for changes.
-import { setLoyalty, seasonMarkers, mergeStatus, inMode, setLevel, questStatus } from "../logic.js";
+import { setLoyalty, modeExits, seasonMarkers, mergeStatus, inMode, setLevel, questStatus } from "../logic.js";
 
 // personal files whose last read failed (server hiccup, half-written file): saving one of them now would replace the
 // real data with the empty fallback, so saves wait until a read succeeds again
@@ -201,10 +201,11 @@ export const store = {
     db.barters = db._barters.filter((b) => b.s == null || !!b.s === on);
     for (const it of Object.values(db.items)) if (it.nb) { it._buy = it._buy || it.buy; it.buy = on ? null : it._buy; }
   },
-  // a map's markers, with the season's bosses in that mode
+  // a map's markers, with the exits and boss chances of the mode on show
   async markers(key) {
-    const d = await get(this.db.maps[key].markers);
-    return this.settings.mode === "saison" ? seasonMarkers(d, ((this.db.saison || {}).boss || {})[key]) : d;
+    const mode = this.settings.mode, d = modeExits(await get(this.db.maps[key].markers), mode === "saison");
+    const boss = mode === "saison" ? (this.db.saison || {}).boss : mode === "pve" ? this.db.boss_pve : null;
+    return boss ? seasonMarkers(d, boss[key]) : d;
   },
 
   // the level of the mode on show ("niveau" is what the pages read); an unknown one hides no quest

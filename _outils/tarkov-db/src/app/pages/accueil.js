@@ -65,7 +65,9 @@ export function pageAccueil(main) {
     kpis.lastChild.insertAdjacentHTML("beforeend", `<svg class="b-spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${xy}" fill="none" stroke="#9aab5c" stroke-width="1.5"/></svg>`);
   }
   if (kap.length) kpi(`${Math.round((kapDone / kap.length) * 100)} %`, "Kappa", "/kappa", `${kapDone} / ${kap.length} quêtes`);
-  kpi(told.length ? `${Math.round((alive / told.length) * 100)} %` : "—", "survie (10 raids)", "/stats",
+  const bilan = (store.settings.bilan || {})[store.settings.mode]; // the game's own totals, as I gave them: they beat the few raids noted here
+  if (bilan) kpi(`${Math.round((bilan.survecu / bilan.raids) * 100)} %`, `survie (${bilan.raids} raids)`, "/stats", `${bilan.survecu} survécus, ${bilan.mort} morts, ${bilan.kills} éliminations`);
+  else kpi(told.length ? `${Math.round((alive / told.length) * 100)} %` : "—", "survie (10 raids)", "/stats",
     told.length ? `${alive} survécu(s) sur ${told.length} raids renseignés` : "Renseigne l'issue de tes raids (carte de fin de raid)");
 
   const grid = main.createDiv({ cls: "b-dash" });

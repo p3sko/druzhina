@@ -41,6 +41,7 @@ SPEC_QNAMES = ROOT / "_outils" / "traductions_quetes.json"  # {english quest tit
 SPEC_WIKI_QUESTS = ROOT / "_outils" / "quetes_wiki.json"  # quests the wiki has before tarkov.dev; each one goes when tarkov.dev lists it
 TIERS = ROOT / "_data" / "paliers.json"  # {quest id: [loyalty level, finished quests of that level]} (import_wiki.py)
 SPEC_POINTS = ROOT / "_outils" / "points_quetes.json"  # {objective id: point} the wiki shows and tarkov.dev has not yet; world metres, "pres": spot known roughly
+SPEC_EXITS = ROOT / "_outils" / "sorties_saison.json"  # {map: {exit id of the source: {c: what the season asks, s: 1 only there / 0 not there}}}
 SPEC_SEASON = ROOT / "_outils" / "saison.json"  # current season: wiki page, French effects, suggested builds
 SPEC_PATCHES = ROOT / "_outils" / "patchs.json"  # game patches summed up in French, newest first (app: Nouveautés)
 SPEC_INAMES = ROOT / "_outils" / "traductions_objets.json"  # {english item name: French}
@@ -49,7 +50,7 @@ UA = {"User-Agent": "druzhina-companion/1.0"}
 SRC = "https://json.tarkov.dev/"
 FILES = [f"regular/{n}" for n in ("maps", "maps_fr", "maps_en", "items", "items_fr", "items_en", "traders", "traders_fr",
                                   "traders_en", "tasks", "tasks_fr", "tasks_en", "barters", "hideout", "hideout_fr",
-                                  "hideout_en", "crafts")] + ["pve/tasks", "pve/tasks_fr", "pve/tasks_en", "pve/items"]
+                                  "hideout_en", "crafts")] + ["pve/tasks", "pve/tasks_fr", "pve/tasks_en", "pve/items", "pve/maps"]
 SEASON_FILES = [f"pvp-season/{n}" for n in ("maps", "tasks", "items", "barters")]  # optional: gone when no season runs
 GEOMETRY_URL = "https://raw.githubusercontent.com/the-hideout/tarkov-dev/main/src/data/maps.json"
 # maps shown in the vault (event, tutorial and duplicate variants are left out)
@@ -297,15 +298,26 @@ class Data:
                 continue
             tid, objs = q["id"], []
             self.en[tid + " name"], self.fr[tid + " name"] = q["en"], q["fr"]
-            for n, (en, fr, *where) in enumerate(q["obj"]):  # where: its own map, when the quest spans several
+            for n, (en, fr, *where) in enumerate(q["obj"]):  # where: its own map, when the quest spans several; {item, n} to hand over; or {type, maps, ...} as the source writes it
                 oid = f"{tid}-{n + 1}"
                 self.en[oid], self.fr[oid] = en, fr
+                if where and "type" in where[0]:
+                    objs.append({"id": oid, "description": oid, "optional": False, **where[0], "maps": [map_id[m] for m in where[0].get("maps", [])]})
+                    continue
+                if where and isinstance(where[0], dict):
+                    objs.append({"id": oid, "description": oid, "type": "giveItem", "optional": False, "maps": [],
+                                 "items": [where[0]["item"]], "count": where[0]["n"], "foundInRaid": True})
+                    continue
                 objs.append({"id": oid, "description": oid, "type": "visit", "optional": False, "zones": [], "maps": [map_id[(where or [q["map"]])[0]]]})
-            self.tasks[tid] = self.pve_tasks[tid] = {
+            self.tasks[tid] = task = {
                 "id": tid, "name": tid + " name", "normalizedName": tid, "trader": q["trader"], "wikiLink": q["wiki"], "minPlayerLevel": q["lvl"],
                 "taskRequirements": [{"task": r, "status": ["complete"]} for r in q.get("apres", [])], "traderRequirements": [{"requirementType": "level", "compareMethod": ">=", "value": q["ll"], "trader": q["trader"]}],
                 "objectives": objs, "experience": q["xp"], "factionName": "Any",
-                "finishRewards": {"items": [{"item": "5449016a4bdc2d6f028b456f", "count": q["roubles"]}]}}
+                "finishRewards": {"items": [{"item": i, "count": n} for i, n in (("5449016a4bdc2d6f028b456f", q.get("roubles")), ("569668774bdc2da2298b4568", q.get("euros"))) if n]}}
+            if q.get("saison"):
+                task["seasonOnly"] = True
+            else:
+                self.pve_tasks[tid] = task
             self.task_ids.add(tid)
 
     def t(self, key):
@@ -613,9 +625,27 @@ def wiki_exit(rows, name):
     return ""
 
 
+def season_exit(d, e, conds, spec, there, fac):
+    """(s, text) of an exit: s = 1 only in the season, 0 not in it, None in every mode; text = what the season asks, "" = same as the others.
+    The source lists every exit in every mode: a car paid in one mode only belongs to that mode, our own list tells the rest."""
+    if spec is None or fac == "scav":
+        return None, ""
+    own, pay, pay_s = spec.get(e["name"]) or {}, e.get("transferItem"), (there or {}).get("transferItem")
+    only = own.get("s", 1 if pay_s and not pay else 0 if pay and not pay_s and there else None)
+    text = own.get("c") or ""
+    if pay_s and not pay:
+        text = f"payant {pay_s['count']} €" + (f" ; {text}" if text else "")
+    if not text and (only == 1 or not conds):
+        text = "à vérifier : condition de la saison pas encore relevée"
+    return only, text
+
+
 def build_maps(w, d, tips):
     """Map notes + marker JSON for the interactive map plugin."""
     index = []
+    spec_exits = json.loads(SPEC_EXITS.read_text(encoding="utf-8")) if SPEC_EXITS.exists() else {}
+    f = JSON_DIR / "pvp-season_maps.json"
+    season_maps = {m["normalizedName"]: m for m in json.loads(f.read_text(encoding="utf-8"))["data"]["maps"].values()} if f.exists() else {}
     wiki_file = ROOT / "_data" / "wiki.json"
     wiki_maps = json.loads(wiki_file.read_text(encoding="utf-8")).get("maps", {}) if wiki_file.exists() else {}
     for m in d.maps.values():
@@ -659,11 +689,16 @@ def build_maps(w, d, tips):
                 conds.append("coop PMC + Scav")
             if not conds and fac != "scav":
                 conds += filter(None, [wiki_exit((wiki_maps.get(key) or {}).get("extracts"), d.en_(e["name"]))])
+            only, tseason = season_exit(d, e, conds, spec_exits.get(key), next((x for x in (season_maps.get(key) or {}).get("extracts") or [] if x["name"] == e["name"]), None), fac)
+            if only == 1:
+                conds = [tseason]
             easy = fac in ("pmc", "shared") and not conds
-            extracts.append((fac, ename, conds, easy))
+            if only != 1:  # the notes describe the lasting modes
+                extracts.append((fac, ename, conds, easy))
             if frac and e.get("position"):
                 fx, fy = frac(e["position"]["x"], e["position"]["z"])
-                markers.append({"x": fx, "y": fy, "h": round(e["position"].get("y") or 0, 1), "k": "ex_" + fac, "t": ename + (" (" + "; ".join(conds) + ")" if conds else " ✓ toujours ouverte"), "en": d.en_(e["name"])})
+                markers.append({"x": fx, "y": fy, "h": round(e["position"].get("y") or 0, 1), "k": "ex_" + fac, "t": ename + (" (" + "; ".join(conds) + ")" if conds else " ✓ toujours ouverte"), "en": d.en_(e["name"]),
+                                **({"s": only} if only is not None else {"ts": f"{ename} ({tseason})"} if tseason else {})})
         for tr in m.get("transits") or []:
             if frac and tr.get("position"):
                 fx, fy = frac(tr["position"]["x"], tr["position"]["z"])
@@ -1067,14 +1102,15 @@ def build_bosses(w, d):
             mob = d.mobs.get(b.get("mob")) or {}
             if mob.get("normalizedName"):
                 spots.setdefault(b["mob"], []).append((m, b))
+    in_pve = boss_chances(d, "pve")
     for mid, lst in spots.items():
         mob = d.mobs[mid]
         name = d.t(mob["name"])
         body = [f"# {name}", "", w.img(mob.get("imagePosterLink") or mob.get("imagePortraitLink"), "boss", mob["normalizedName"] + "-poster", 360), "",
-                "## Où et quand", "", "| Carte | Chance | Zones |", "|---|---|---|"]
+                "## Où et quand", "", "| Carte | PvP | PvE | Zones |", "|---|---|---|---|"]
         for m, b in sorted(lst, key=lambda x: -(x[1].get("spawnChance") or 0)):
             zones = ", ".join(f"{d.t(l['name'])} {round(l['chance'] * 100)} %" for l in b.get("spawnLocations") or [])
-            body.append(f"| {link(d.t(m['name']))} | {round((b.get('spawnChance') or 0) * 100)} % | {zones} |")
+            body.append(f"| {link(d.t(m['name']))} | {round((b.get('spawnChance') or 0) * 100)} % | {f'{pve} %' if (pve := in_pve.get(m['normalizedName'], {}).get(name)) is not None else '—'} | {zones} |")
         esc = sorted({d.t((d.mobs.get(e.get("mob")) or {}).get("name") or e.get("mob") or "") for b in [x[1] for x in lst]
                       for e in b.get("escorts") or [] if e.get("mob") != mid})
         if esc:
@@ -1705,21 +1741,28 @@ def img_path(embed):
     return m.group(1) if m else None
 
 
+def boss_chances(d, prefix):
+    """{map: {boss: best %}} of a mode that has its own map file; PvE's PMC bots are left out, they are no bosses."""
+    f = JSON_DIR / f"{prefix}_maps.json"
+    maps = json.loads(f.read_text(encoding="utf-8"))["data"] if f.exists() else {"maps": {}}
+    names = {m.get("normalizedName"): d.t(m["name"]) for m in d.mobs.values() if m.get("name")}
+    out = {}
+    for m in maps["maps"].values():
+        best = out.setdefault(m["normalizedName"], {})
+        for b in m.get("bosses") or []:
+            n = names.get((maps["mobs"].get(b["mob"]) or {}).get("normalizedName"))
+            if n and not b["mob"].startswith("pmc"):
+                best[n] = max(best.get(n, 0), round((b.get("spawnChance") or 0) * 100))
+    return out
+
+
 def season_of(d):
     """What the seasonal mode changes: {quests: absent ids, bosses: {map: {name: %}}, unsold: item ids, prices: {id: roubles}, barters: list | None}.
     Its trader prices are left out: the source gives them divided by 100 or 1000 while buy-back prices stay whole."""
     read = lambda n: json.loads(f.read_text(encoding="utf-8"))["data"] if (f := JSON_DIR / f"pvp-season_{n}.json").exists() else None
-    maps, tasks, items, barters = read("maps"), read("tasks"), read("items"), read("barters")
-    names = {m.get("normalizedName"): d.t(m["name"]) for m in d.mobs.values() if m.get("name")}
-    bosses = {}
-    for m in (maps or {}).get("maps", {}).values():
-        best = bosses.setdefault(m["normalizedName"], {})
-        for b in m.get("bosses") or []:
-            n = names.get((maps["mobs"].get(b["mob"]) or {}).get("normalizedName"))
-            if n:
-                best[n] = max(best.get(n, 0), round((b.get("spawnChance") or 0) * 100))
+    tasks, items, barters = read("tasks"), read("items"), read("barters")
     sold = (items or {}).get("items", {})
-    return {"quests": set(d.tasks) - set(tasks["tasks"]) if tasks else set(), "bosses": bosses,
+    return {"quests": set(d.tasks) - set(tasks["tasks"]) if tasks else set(), "bosses": boss_chances(d, "pvp-season"),
             "unsold": {i for i, x in sold.items() if not x.get("buyFromTrader")},
             "prices": {i: x.get("avg24hPrice") or x.get("lastLowPrice") for i, x in sold.items()}, "barters": barters}
 
@@ -1826,6 +1869,8 @@ def build_db(w, d, all_tasks, eff):
     season = season_of(d)
     for qid in {q for q in season["quests"] & set(quests) if not q.startswith("wiki-")}:  # wiki-…: the source does not know them in any mode
         quests[qid]["ns"] = 1
+    for qid in (q for q, t in d.tasks.items() if t.get("seasonOnly") and q in quests):
+        quests[qid]["so"] = 1
     cats = d.items_raw_categories if hasattr(d, "items_raw_categories") else {}
     def cat_name(cid):
         n = d.t(cats[cid]["name"]) if cid in cats else None
@@ -1900,6 +1945,7 @@ def build_db(w, d, all_tasks, eff):
                               "maps": maps, "hideout": hideout, "crafts": crafts, "barters": barters,
                               "stuffs": getattr(w, "stuffs", []), "loot": loot,
                               "patchs": json.loads(SPEC_PATCHES.read_text(encoding="utf-8")) if SPEC_PATCHES.exists() else [],
+                              "boss_pve": boss_chances(d, "pve"),
                               "saison": {**(json.loads(SPEC_SEASON.read_text(encoding="utf-8")) if SPEC_SEASON.exists() else {}),
                                          "boss": season["bosses"], "marche": any(season["prices"].values())}},
                              ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

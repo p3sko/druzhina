@@ -590,7 +590,7 @@ function drawPanel(panel, key, raid, here, selected, byName, data, getViewer, st
     const s = sec("Aide PvP", "Против ЧВК", true), ids = helpQuests(key, here), rows = pvpHelp(data, ids.map((id) => db.quests[id].n));
     s.createDiv({ cls: "b-muted", text: !rows.length ? "Aucun point de quête à montrer sur cette carte."
       : `${here.length ? "Tes quêtes en cours" : "Aucune quête en cours ici : voici celles à prendre"}. Du point le plus exposé au plus calme, selon la distance aux apparitions PMC (à vol d'oiseau).` });
-    if (rows.length) seasonNote(s, "les sorties changent (UNTAR, solo, tardives) : vérifie-les en raid.");
+    if (rows.length) seasonNote(s, "sorties relevées par les joueurs le 27/12 : vérifie-les en raid (double O).");
     for (const r of rows) {
       const b = s.createEl("button", { cls: "b-pvp-r " + r.risk, attr: { title: "Voir ses points sur la carte" } });
       b.createSpan({ cls: "b-qname", text: r.q });
@@ -909,7 +909,7 @@ function drawPanel(panel, key, raid, here, selected, byName, data, getViewer, st
     const list = data.markers.filter((m) => m.k.startsWith("ex_") || m.k === "transit");
     if (list.length) {
       const e = sec("Extractions", "Выходы");
-      seasonNote(e, "certaines extractions sont tenues par l'UNTAR (fermées à ses ennemis), tardives, en solo, ou liées à une compétence ou à l'équipement ; véhicules en euros. Les conditions ci-dessous sont celles du PvP : vérifie tes sorties en raid (double O).");
+      seasonNote(e, "conditions relevées par les joueurs le 27/12 : « neutre avec l'UNTAR » veut dire fermée si tu es son ennemi. Vérifie tes sorties en raid (double O).");
       for (const m of list) {
         const row = e.createDiv({ cls: "b-ex b-ex-" + m.k });
         row.createSpan({ cls: "b-dot", attr: { style: `background:${KINDS[m.k].color}` } });

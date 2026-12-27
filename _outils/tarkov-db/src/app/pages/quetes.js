@@ -108,7 +108,7 @@ export function pageQuete(main, id) {
   trader(meta, q.tr);
   meta.createSpan({ text: `Niveau ${q.lvl}${q.eff && q.eff > q.lvl ? ` (conseillé ${q.eff})` : ""}` });
   meta.createSpan({ text: `${q.xp.toLocaleString("fr-FR")} XP` });
-  meta.createSpan({ text: { both: "PvP + PvE", pvp: "PvP", pve: "PvE" }[q.mode] });
+  meta.createSpan({ text: q.so ? "Saison" : { both: "PvP + PvE", pvp: "PvP", pve: "PvE" }[q.mode] });
   if (q.kappa) meta.createSpan({ cls: "b-tag kappa", text: "Kappa" });
   unTag(meta, q.n, ...q.obj.map((o) => o.t));
   if (q.lk) meta.createSpan({ cls: "b-tag", text: "Lightkeeper" });

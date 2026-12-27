@@ -1,0 +1,156 @@
+{
+ "_comment": "Exits in the PvP season (patch 1.4.0.0), keyed by tarkov.dev exit id. c: what the season asks; s: 1 = only in the season, 0 = not in it (paid cars are found alone). Read 2026-12-27 from outputlag.com (tarkov-season-2-extracts-gps) and cixgaming.com, who read them in the game's exit list; '(à confirmer)' where they say so. Factory, Reserve and Labs: no new rule.",
+ "customs": {
+  "ex_customs_pmc_trailerpark": {
+   "c": "GPS en emplacement spécial"
+  },
+  "ex_customs_pmc_zb1011": {
+   "c": "ouverte après 10 min environ"
+  },
+  "ex_customs_pmc_zb1013": {
+   "c": "activer : courant (levier de l'entrepôt 4), puis Clé ZB-1013"
+  },
+  "ex_customs_pmc_rail_milbase": {
+   "c": "solo, ouverte à 25 min restantes"
+  },
+  "ex_customs_pmc_crossroads": {
+   "c": "neutre avec l'UNTAR"
+  },
+  "ex_customs_pmc_auto_UN": {
+   "c": "neutre avec l'UNTAR"
+  }
+ },
+ "woods": {
+  "Outskirts": {
+   "c": "GPS en emplacement spécial"
+  },
+  "UN Roadblock": {
+   "c": "neutre avec l'UNTAR"
+  },
+  "South V-Ex_UN": {
+   "c": "neutre avec l'UNTAR"
+  },
+  "ZB-016": {
+   "c": "ouverte plus tard dans le raid"
+  },
+  "RUAF Gate": {
+   "c": "ouverte plus tard dans le raid, solo (à confirmer)"
+  },
+  "un-sec_vent": {
+   "s": 1
+  },
+  "un-sec": {
+   "s": 0
+  },
+  "woods_swimmer_exit": {
+   "s": 1
+  }
+ },
+ "interchange": {
+  "ex_interchange_pmc_north_vent": {
+   "s": 1,
+   "c": "solo, sans sac à dos"
+  },
+  "ex_interchange_pmc_railway": {
+   "c": "ouverte à 25 min restantes"
+  },
+  "ex_interchange_pmc_emercom": {
+   "c": "neutre avec l'UNTAR"
+  },
+  "ex_interchange_pmc_auto_UN": {
+   "c": "neutre avec l'UNTAR"
+  },
+  "ex_interchange_pmc_southwest": {
+   "s": 1,
+   "c": "niveau 7 de Force (à confirmer)"
+  }
+ },
+ "ground-zero": {
+  "ex_groundzero_pmc_underground_vent": {
+   "s": 1,
+   "c": "sans sac à dos, solo (à confirmer)"
+  },
+  "Nakatani_stairs_free_exit": {
+   "c": "niveau 5 d'Endurance"
+  },
+  "Unity_free_exit": {
+   "c": "ouverte à 15 min restantes"
+  },
+  "Sandbox_VExit_UN": {
+   "c": "neutre avec l'UNTAR"
+  }
+ },
+ "shoreline": {
+  "Tunnel": {
+   "c": "niveau 7 d'Intellect"
+  },
+  "Road_at_railbridge": {
+   "c": "ouverte à 35 min restantes, solo (à confirmer)"
+  },
+  "Pier Boat": {
+   "c": "ouverte plus tard dans le raid"
+  },
+  "RedRebel_alp": {
+   "c": "piolet Red Rebel + paracorde, sans gilet pare-balles (à confirmer)"
+  },
+  "Road to Customs": {
+   "c": "neutre avec l'UNTAR"
+  },
+  "Shorl_V-Ex_UN": {
+   "c": "neutre avec l'UNTAR"
+  }
+ },
+ "streets-of-tarkov": {
+  "E2_vent": {
+   "s": 1,
+   "c": "sans sac à dos"
+  },
+  "E2": {
+   "s": 0
+  },
+  "E1": {
+   "c": "ouverte plus tard dans le raid"
+  },
+  "E4": {
+   "c": "ouverte plus tard dans le raid"
+  },
+  "E7": {
+   "c": "neutre avec l'UNTAR"
+  },
+  "E7_car_UN": {
+   "c": "neutre avec l'UNTAR"
+  }
+ },
+ "lighthouse": {
+  "Shorl_free_vent": {
+   "s": 1,
+   "c": "sans sac à dos"
+  },
+  "Shorl_free": {
+   "s": 0
+  },
+  "Alpinist_light": {
+   "c": "piolet Red Rebel + paracorde, sans gilet pare-balles (à confirmer)"
+  },
+  "Coastal_South_Road": {
+   "c": "ouverte plus tard dans le raid"
+  },
+  "EXFIL_Train": {
+   "c": "ouverte plus tard dans le raid"
+  },
+  "Nothern_Checkpoint": {
+   "c": "neutre avec l'UNTAR"
+  }
+ },
+ "ground-zero-21": {
+  "Nakatani_stairs_free_exit": {
+   "c": "niveau 5 d'Endurance"
+  },
+  "Unity_free_exit": {
+   "c": "ouverte à 15 min restantes"
+  },
+  "Sandbox_VExit_UN": {
+   "c": "neutre avec l'UNTAR"
+  }
+ }
+}

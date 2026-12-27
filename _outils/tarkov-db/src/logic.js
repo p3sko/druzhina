@@ -66,10 +66,15 @@ export function headsets(db, flea) {
 }
 
 // quests of a mode: the season uses the PvP quest line
-export const inMode = (q, mode) => !(mode === "saison" && q.ns) && (q.mode === "both" || q.mode === (mode === "pve" ? "pve" : "pvp")); // ns: not in the season
+export const inMode = (q, mode) => !(mode === "saison" ? q.ns : q.so) && (q.mode === "both" || q.mode === (mode === "pve" ? "pve" : "pvp")); // ns: not in the season, so: only there
 
 const bossName = (m) => m.t.replace(/ (— .*)?\(\d+ %\)$/, "").split(" — ")[0];
-// a map's markers with the season's boss chances; "bosses" keeps those the source gives no spot for
+// the exits of a mode: s 1 = only in the season, 0 = not in it; ts = what the season asks for one that exists everywhere
+export function modeExits(d, season) {
+  if (!d.markers.some((m) => m.s != null || m.ts)) return d;
+  return { ...d, markers: d.markers.filter((m) => m.s == null || !!m.s === season).map((m) => (season && m.ts ? { ...m, t: m.ts } : m)) };
+}
+// a map's markers with a mode's own boss chances; "bosses" keeps those the source gives no spot for
 export function seasonMarkers(d, chances) {
   if (!chances || !Object.keys(chances).length) return d;
   const markers = d.markers.filter((m) => m.k !== "boss" || chances[bossName(m)])
@@ -93,7 +98,7 @@ export function setLevel(n) { playerLevel = Number(n) > 0 ? Number(n) : Infinity
 // wordings; a name can have its own parentheses: "Bunker (ZB-1012) (donner 1× …)", "Camp scav (Co-op) (coop PMC + Scav)"
 export function exitParts(t = "") {
   if (t.includes("✓")) return { name: t.split(/\s+✓/)[0].trim(), free: true, cond: "" };
-  const m = /^(.*?) \(((?:donner|coop|payant|activer :|fusée de détresse|ouverte|piolet|sans|train :|clé|à vérifier :) .*)\)$/.exec(t);
+  const m = /^(.*?) \(((?:donner|coop|payant|activer :|fusée de détresse|ouverte|piolet|sans|train :|clé|à vérifier :|GPS|solo,?|neutre|niveau) .*)\)$/.exec(t);
   // the tag that only repeats the condition goes
   return { name: (m ? m[1] : t).replace(/ \((?:co-op|fusée détresse)\)$/i, "").trim(), free: false, cond: m ? m[2] : "" };
 }

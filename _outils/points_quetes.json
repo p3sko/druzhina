@@ -65,5 +65,60 @@
   "y": 1.18,
   "z": -485.94,
   "pres": true
+ },
+ "wiki-the-guiding-hand-the-mark-1": {
+  "map": "lighthouse",
+  "x": -188.51,
+  "y": 41.31,
+  "z": -64.49,
+  "pres": true
+ },
+ "wiki-the-guiding-hand-the-mark-2": {
+  "map": "reserve",
+  "x": -9.24,
+  "y": 20.93,
+  "z": 208.43,
+  "pres": true
+ },
+ "wiki-the-guiding-hand-the-mark-3": {
+  "map": "shoreline",
+  "x": -214.3,
+  "y": -1,
+  "z": -361.8,
+  "pres": true
+ },
+ "wiki-the-guiding-hand-invitation-1": {
+  "map": "woods",
+  "x": -268.23,
+  "y": 7.99,
+  "z": -411.44
+ },
+ "wiki-lay-the-cable-1": {
+  "map": "interchange",
+  "x": 280.26,
+  "y": 23.28,
+  "z": 435.08,
+  "pres": true
+ },
+ "wiki-lay-the-cable-3": {
+  "map": "customs",
+  "x": -336.33,
+  "y": 2.19,
+  "z": -86.39,
+  "pres": true
+ },
+ "wiki-rerouting-1": {
+  "map": "woods",
+  "x": 220.43,
+  "y": 20.54,
+  "z": -705.8,
+  "pres": true
+ },
+ "wiki-in-and-out-untar-3": {
+  "map": "reserve",
+  "x": 215.99,
+  "y": -6.34,
+  "z": -202.36,
+  "pres": true
  }
 }

@@ -412,7 +412,12 @@ export function pageNouveautes(main) {
       const ul = d.createEl("ul");
       for (const l of lines) ul.createEl("li", { cls: un(t, l), text: l });
     }
-    d.createEl("a", { href: p.url, text: "Notes officielles (en anglais)", attr: { target: "_blank", rel: "noopener" } });
+    if (p.releve) d.createDiv({ cls: "b-muted", text: `Relevés des joueurs recoupés le ${p.releve.split("-").reverse().join("/")} : vérifie en raid, le jeu bouge vite.` });
+    const src = d.createDiv({ cls: "b-muted" });
+    [["Notes officielles (en anglais)", p.url], ...(p.sources || [])].forEach(([t, url], j) => {
+      if (j) src.createSpan({ text: " · " });
+      src.createEl("a", { href: url, text: t, attr: { target: "_blank", rel: "noopener" } });
+    });
   }
   if (!news.length) { main.createDiv({ cls: "b-empty", text: "Rien de nouveau depuis le début du suivi." }); return; }
   for (const e of news) {
@@ -490,6 +495,8 @@ export function pageStats(main) {
     if (!rs.length && !(store.history || {})[mode]) continue;
     title(main, MODES[mode], null, "h2");
     progressChart(main, mode);
+    const b = (store.settings.bilan || {})[mode];
+    if (b) main.createDiv({ text: `Bilan du jeu au ${b.date.split("-").reverse().join("/")} : ${b.raids} raids, ${b.survecu} survécus (${Math.round((b.survecu / b.raids) * 100)} %), ${b.mort} morts${b.touriste ? `, ${b.touriste} en touriste` : ""}, ${b.kills} éliminations (${(b.kills / b.raids).toFixed(1).replace(".", ",")} par raid)${b.serie ? `, ${b.serie} survies d'affilée` : ""}` });
     if (!rs.length) continue;
     const by = {};
     for (const r of rs) (by[r.map] = by[r.map] || []).push(r);
